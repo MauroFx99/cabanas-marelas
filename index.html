@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabañas Marelas · Frente al mar en Palo Blanco, Tolú</title>
+<meta name="description" content="Apartamento frente al mar con piscina y parqueadero en Palo Blanco, Sucre. Reserva directa por WhatsApp.">
+<meta property="og:title" content="Cabañas Marelas · Frente al mar en Tolú">
+<meta property="og:description" content="Piscina, playa y parqueadero. Reserva directa por WhatsApp.">
+<meta property="og:image" content="fotos/atardecer-piscina.jpg">
+<style>
+:root{--mar:#0d4f5c;--arena:#fbf6ec;--coral:#d9563a;--tinta:#22302f;--suave:#e9dfcb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--arena);color:var(--tinta);line-height:1.6}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;font-weight:600}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--mar);margin-bottom:1rem}
+img,video{display:block;max-width:100%}
+nav{position:sticky;top:0;z-index:5;background:var(--arena);border-bottom:1px solid var(--suave);display:flex;justify-content:space-between;align-items:center;padding:.7rem 4vw;flex-wrap:wrap;gap:.6rem}
+nav b{font-family:Georgia,serif;color:var(--mar);font-size:1.05rem;white-space:nowrap}
+nav span{display:flex;gap:.4rem;align-items:center}
+button{font:inherit;cursor:pointer}
+.idioma{border:1px solid var(--mar);background:none;color:var(--mar);border-radius:99px;padding:.25rem .9rem}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:99px;padding:.8rem 1.6rem;font-weight:600;text-decoration:none}
+header{min-height:78vh;display:flex;align-items:flex-end;padding:8vw 5vw;color:#fff;background:linear-gradient(transparent 30%,rgba(0,0,0,.72)),url(fotos/atardecer-piscina.jpg) center/cover}
+header h1{font-size:clamp(2.2rem,7vw,4.2rem)}
+header p{font-size:1.15rem;margin:.6rem 0 1.2rem;max-width:34rem}
+section{max-width:1060px;margin:0 auto;padding:3.5rem 5vw}
+.datos{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin-top:1.2rem}
+.datos li{background:#fff;border:1px solid var(--suave);border-radius:99px;padding:.35rem .9rem}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:.7rem}
+.galeria button{border:0;padding:0;background:none;border-radius:12px;overflow:hidden}
+.galeria img{width:100%;height:230px;object-fit:cover}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:.5rem 1.5rem;list-style:none}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2rem;align-items:start}
+video{width:100%;max-width:340px;margin:0 auto;border-radius:14px}
+.caja{background:#fff;border:1px solid var(--suave);border-radius:16px;padding:1.2rem}
+.mes{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+#titulo::first-letter{text-transform:uppercase}
+.mes button{border:1px solid var(--suave);background:none;border-radius:8px;width:2.4rem;height:2.4rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal small{color:#6d7a78}
+.cal button{border:0;background:var(--arena);border-radius:8px;aspect-ratio:1;color:var(--tinta)}
+.cal button:disabled{background:none;color:#b7b2a6;text-decoration:line-through;cursor:default}
+.cal .rango{background:#bfe0dd}.cal .punta{background:var(--mar);color:#fff}
+label{display:block;margin-bottom:.8rem}
+input[type=text],select{display:block;width:100%;font:inherit;padding:.55rem;border:1px solid var(--suave);border-radius:8px;background:#fff}
+#resumen{margin:.6rem 0 1rem;font-weight:600}
+.nota{font-size:.9rem;color:#5d6a68;margin-top:.8rem}
+footer{background:var(--mar);color:#fff;text-align:center;padding:2.5rem 5vw}
+footer a{color:#fff}
+dialog{border:0;background:none;margin:auto;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-height:90vh;border-radius:10px}
+</style>
+</head>
+<body>
+<nav><b>Cabañas Marelas</b><span><button class="idioma" id="idioma">English</button> <a class="btn" href="#reservar" data-en="Book" style="padding:.35rem 1rem">Reservar</a></span></nav>
+
+<header><div>
+<h1 data-en="Wake up to the sound of the sea">Despierta con el sonido del mar</h1>
+<p data-en="Beachfront apartment with pool and parking in Palo Blanco, 10 minutes from Tolú.">Apartamento frente al mar con piscina y parqueadero en Palo Blanco, a 10 minutos de Tolú.</p>
+<a class="btn" href="#reservar" data-en="Check dates">Ver fechas disponibles</a>
+</div></header>
+
+<section>
+<h2 data-en="Your place on the beach">Tu lugar en la playa</h2>
+<p data-en="An apartment inside a gated beachfront complex, with direct access to the beach. Ideal for families or groups of friends. Superhost on Airbnb, rated 4.84 out of 5 in 44 reviews.">Un apartamento dentro de un conjunto cerrado frente al mar, con acceso directo a la playa. Ideal para familias o grupos de amigos. Superanfitrión en Airbnb, con 4,84 de 5 en 44 reseñas.</p>
+<ul class="datos">
+<li data-en="Up to 5 guests">Hasta 5 huéspedes</li>
+<li data-en="1 bedroom · 2 double beds">1 habitación · 2 camas dobles</li>
+<li data-en="Sofa bed in living room">Sofá cama en la sala</li>
+<li data-en="1 bathroom">1 baño</li>
+<li data-en="From COP $190,000 per night">Desde $190.000 COP por noche</li>
+</ul>
+</section>
+
+<section id="fotos">
+<h2 data-en="Photos">Fotos</h2>
+<div class="galeria" id="galeria"></div>
+</section>
+
+<section class="dos">
+<div>
+<h2 data-en="What you get">Lo que encuentras</h2>
+<ul class="lista">
+<li data-en="🌊 Sea view and direct beach access">🌊 Vista y acceso directo al mar</li>
+<li data-en="🏊 Shared pool">🏊 Piscina compartida</li>
+<li data-en="🛖 Palm-roof terrace">🛖 Kiosco con terraza</li>
+<li data-en="❄️ Air conditioning">❄️ Aire acondicionado</li>
+<li data-en="📶 WiFi (86 Mbps)">📶 WiFi (86 Mbps)</li>
+<li data-en="📺 TV">📺 Televisor</li>
+<li data-en="🍳 Equipped kitchen">🍳 Cocina equipada</li>
+<li data-en="🚗 Free parking">🚗 Parqueadero gratis</li>
+<li data-en="🐾 Pets welcome">🐾 Se admiten mascotas</li>
+</ul>
+<p class="nota" data-en="Good to know: there is no hot water. The kitchen uses a gas cylinder, replaced right away if it runs out. Check-in from 3:00 p.m., check-out before 12:00 noon.">Ten en cuenta: no hay agua caliente. La cocina funciona con gas de cilindro y se repone de inmediato si se agota. Llegada desde las 3:00 p.m. y salida antes de las 12:00 del día.</p>
+</div>
+<video src="fotos/recorrido.mp4" poster="fotos/recorrido.jpg" controls muted playsinline preload="none"></video>
+</section>
+
+<section>
+<h2 data-en="Nearby">Qué hacer cerca</h2>
+<ul class="lista">
+<li data-en="🏖️ Palo Blanco beach: a few steps">🏖️ Playa de Palo Blanco: a pocos pasos</li>
+<li data-en="🏘️ Santiago de Tolú: 10 min">🏘️ Santiago de Tolú: 10 min</li>
+<li data-en="🌿 La Caimanera wetland: 15 min">🌿 Ciénaga La Caimanera: 15 min</li>
+<li data-en="⛵ Coveñas: 20 min">⛵ Coveñas: 20 min</li>
+<li data-en="🐠 San Bernardo Islands: 30–45 min">🐠 Islas de San Bernardo: 30 a 45 min</li>
+<li data-en="🍤 Seafood restaurants close by">🍤 Restaurantes de pescado fresco cerca</li>
+</ul>
+<p class="nota"><a href="https://www.google.com/maps/search/?api=1&query=Palo+Blanco%2C+Santiago+de+Tol%C3%BA%2C+Sucre" target="_blank" rel="noopener" data-en="See the area on Google Maps">Ver la zona en Google Maps</a></p>
+</section>
+
+<section id="reservar">
+<h2 data-en="Book directly">Reserva directo</h2>
+<div class="dos">
+<div class="caja">
+<div class="mes"><button id="ant" aria-label="Mes anterior">‹</button><b id="titulo"></b><button id="sig" aria-label="Mes siguiente">›</button></div>
+<div class="cal" id="cal"></div>
+<p class="nota" data-en="Tap your arrival day, then your departure day.">Toca el día de llegada y luego el de salida.</p>
+</div>
+<form class="caja" id="form">
+<label><span data-en="Your name">Tu nombre</span><input type="text" id="nombre" autocomplete="name"></label>
+<label><span data-en="Guests">Huéspedes</span><select id="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label><input type="checkbox" id="mascota"> <span data-en="I'm bringing a pet">Voy con mascota</span></label>
+<p id="resumen" aria-live="polite"></p>
+<button class="btn" type="submit" data-en="Send request on WhatsApp">Enviar solicitud por WhatsApp</button>
+<p class="nota" data-en="Rates start at COP $190,000 per night and go up at least 20% in high season. We confirm availability, final price and deposit by WhatsApp. Your booking is not held until we confirm.">La tarifa parte de $190.000 COP por noche y en temporada alta sube mínimo un 20%. Te confirmamos disponibilidad, precio final y anticipo por WhatsApp. La reserva no queda apartada hasta que te confirmemos.</p>
+</form>
+</div>
+</section>
+
+<footer>
+<p><b>Cabañas Marelas</b> · Palo Blanco, Tolú, Sucre, Colombia</p>
+<p><a href="https://wa.me/573043315587" target="_blank" rel="noopener">WhatsApp +57 304 331 5587</a></p>
+<p><small data-en="Registration No. 196052">Registro N.º 196052</small></p>
+</footer>
+
+<dialog id="visor"><img alt=""></dialog>
+
+<script src="disponibilidad.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let en=false, llegada=null, salida=null;
+const fotos=[["atardecer-piscina","Piscina al atardecer","Pool at sunset"],["piscina","Piscina","Pool"],["atardecer-mar","Atardecer frente al mar","Sunset by the sea"],["kiosco","Kiosco con vista al mar","Terrace with sea view"],["terraza-piscina","Terraza de la piscina","Pool deck"],["piscina-palmeras","Zona de la piscina","Pool area"],["comedor","Comedor del conjunto","Shared dining area"],["habitacion","Habitación con dos camas dobles","Bedroom with two double beds"],["sala","Sala con sofá cama","Living room with sofa bed"],["cocina-sala","Comedor y sala del apartamento","Apartment dining and living area"],["bano","Baño","Bathroom"]];
+fotos.forEach(([n,es,ing])=>{
+  const b=document.createElement("button"),i=new Image();
+  i.src=`fotos/${n}.jpg`;i.alt=es;i.loading="lazy";i.dataset.es=es;i.dataset.ing=ing;
+  b.append(i);b.onclick=()=>{const v=$("visor").querySelector("img");v.src=i.src;v.alt=i.alt;$("visor").showModal()};
+  $("galeria").append(b);
+});
+$("visor").onclick=()=>$("visor").close();
+
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fecha=s=>new Date(s+"T12:00");
+const hoy=iso(new Date());
+const ocupado=s=>(window.OCUPADO||[]).some(([a,b])=>s>=a&&s<b);
+const libre=(a,b)=>!(window.OCUPADO||[]).some(([i,f])=>a<f&&b>i);
+const bonita=s=>fecha(s).toLocaleDateString(en?"en-US":"es-CO",{day:"numeric",month:"long",year:"numeric"});
+let vista=new Date();vista.setDate(1);
+
+function pintar(){
+  const loc=en?"en-US":"es-CO",y=vista.getFullYear(),m=vista.getMonth();
+  $("titulo").textContent=vista.toLocaleDateString(loc,{month:"long",year:"numeric"});
+  $("ant").disabled=iso(vista)<=hoy;
+  const c=$("cal");c.innerHTML="";
+  (en?["Mo","Tu","We","Th","Fr","Sa","Su"]:["Lu","Ma","Mi","Ju","Vi","Sá","Do"]).forEach(d=>c.insertAdjacentHTML("beforeend",`<small>${d}</small>`));
+  for(let i=(vista.getDay()+6)%7;i>0;i--)c.append(document.createElement("span"));
+  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+    const s=iso(new Date(y,m,d)),b=document.createElement("button");
+    b.type="button";b.textContent=d;b.setAttribute("aria-label",bonita(s));
+    const comoSalida=llegada&&!salida&&s>llegada&&libre(llegada,s);
+    b.disabled=s<hoy||(ocupado(s)&&!comoSalida);
+    if(s===llegada||s===salida)b.className="punta";
+    else if(salida&&s>llegada&&s<salida)b.className="rango";
+    b.onclick=()=>{
+      if(llegada&&!salida&&s>llegada&&libre(llegada,s))salida=s;
+      else if(!ocupado(s)){llegada=s;salida=null}
+      pintar();
+    };
+    c.append(b);
+  }
+  resumen();
+}
+const noches=()=>Math.round((fecha(salida)-fecha(llegada))/864e5);
+function resumen(){
+  const r=$("resumen");
+  if(!llegada){r.textContent=en?"Choose your dates on the calendar.":"Elige tus fechas en el calendario.";return}
+  if(!salida){r.textContent=(en?"Arrival: ":"Llegada: ")+bonita(llegada)+(en?". Now pick your departure.":". Ahora elige la salida.");return}
+  const n=noches(),total=(n*190000).toLocaleString(en?"en-US":"es-CO");
+  r.textContent=`${bonita(llegada)} → ${bonita(salida)} · ${n} ${en?(n>1?"nights":"night"):(n>1?"noches":"noche")} · ${en?"from":"desde"} $${total} COP`;
+}
+$("ant").onclick=()=>{vista.setMonth(vista.getMonth()-1);pintar()};
+$("sig").onclick=()=>{vista.setMonth(vista.getMonth()+1);pintar()};
+$("form").onsubmit=e=>{
+  e.preventDefault();
+  if(!salida){$("resumen").textContent=en?"Please choose arrival and departure dates first.":"Primero elige las fechas de llegada y salida.";return}
+  const nom=$("nombre").value.trim(),p=$("personas").value,pet=$("mascota").checked;
+  const t=en
+    ?`Hi! I'd like to book Cabañas Marelas.${nom?"\nName: "+nom:""}\nArrival: ${bonita(llegada)}\nDeparture: ${bonita(salida)}\nNights: ${noches()}\nGuests: ${p}${pet?"\nWith a pet":""}`
+    :`¡Hola! Quiero reservar en Cabañas Marelas.${nom?"\nNombre: "+nom:""}\nLlegada: ${bonita(llegada)}\nSalida: ${bonita(salida)}\nNoches: ${noches()}\nHuéspedes: ${p}${pet?"\nVoy con mascota":""}`;
+  window.open("https://wa.me/573043315587?text="+encodeURIComponent(t),"_blank","noopener");
+};
+document.querySelectorAll("[data-en]").forEach(x=>x.dataset.es=x.textContent);
+$("idioma").onclick=()=>{
+  en=!en;document.documentElement.lang=en?"en":"es";
+  document.querySelectorAll("[data-en]").forEach(x=>x.textContent=en?x.dataset.en:x.dataset.es);
+  document.querySelectorAll(".galeria img").forEach(i=>i.alt=en?i.dataset.ing:i.dataset.es);
+  $("idioma").textContent=en?"Español":"English";
+  pintar();
+};
+pintar();
+</script>
+</body>
+</html>
