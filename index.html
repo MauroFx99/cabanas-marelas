@@ -9,226 +9,188 @@
 <meta property="og:description" content="Piscina, playa y parqueadero. Reserva directa por WhatsApp.">
 <meta property="og:image" content="https://maurofx99.github.io/cabanas-marelas/fotos/atardecer-piscina.jpg">
 <script>document.documentElement.classList.add("js")</script>
-<meta name="theme-color" content="#0d4f5c">
+<meta name="theme-color" content="#0a4a5e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://maurofx99.github.io/cabanas-marelas/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Cabañas Marelas","description":"Apartamento frente al mar con piscina compartida, parqueadero y acceso directo a la playa en Palo Blanco, Santiago de Tolú.","telephone":"+573043315587","image":"https://maurofx99.github.io/cabanas-marelas/fotos/atardecer-piscina.jpg","url":"https://maurofx99.github.io/cabanas-marelas/","sameAs":["https://www.instagram.com/marelas_cabanas/"],"petsAllowed":true,"geo":{"@type":"GeoCoordinates","latitude":9.4848258,"longitude":-75.5986581},"hasMap":"https://maps.app.goo.gl/QDuBcRReJFf3cSxc9","address":{"@type":"PostalAddress","addressLocality":"Palo Blanco, Santiago de Tolú","addressRegion":"Sucre","addressCountry":"CO"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina","value":true},{"@type":"LocationFeatureSpecification","name":"Acceso a la playa","value":true},{"@type":"LocationFeatureSpecification","name":"Parqueadero gratis","value":true},{"@type":"LocationFeatureSpecification","name":"WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Aire acondicionado","value":true}]}
 </script>
-<style>:root{--ink:#0b1f24;--mar:#0e7c86;--arena:#f5f0e7;--coral:#ff6b4a;--suave:#e4dccd;--blanco:#fff}
+<style>
+:root{--sal:#f6f8f4;--golfo:#0a4a5e;--sol:#f4a62a;--palma:#2e7a55;--arena:#d8cdb5;--tinta:#102a33;--cielo:#ddeff3}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--arena);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
-h2{font-size:clamp(2rem,5.2vw,3.6rem);margin-bottom:1.2rem}
+body{font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.55;background:var(--sal);color:var(--tinta);-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:800;font-stretch:75%;line-height:.95;letter-spacing:-.035em}
+h2{font-size:clamp(2.2rem,5.5vw,4rem);margin-bottom:1.4rem}
 img,video{display:block;max-width:100%}
-button{font:inherit;cursor:pointer}
-a{color:var(--mar)}
-nav{position:fixed;z-index:20;top:12px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem .6rem .55rem 1.3rem;border-radius:99px;background:rgba(255,255,255,.68);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.7);transition:box-shadow .3s,background .3s}
-nav.sombra{background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(11,31,36,.14)}
-nav b{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;white-space:nowrap}
-nav span{display:flex;gap:.4rem;align-items:center}
-.idioma{border:0;background:transparent;color:var(--ink);border-radius:99px;padding:.45rem .9rem;font-weight:600}
-.idioma:hover{background:rgba(11,31,36,.07)}
-.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:99px;padding:.95rem 1.7rem;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,107,74,.4)}
-.btn.chico{padding:.55rem 1.2rem}
-.btn.fantasma{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.45)}
-.btn.fantasma:hover{box-shadow:none;background:rgba(255,255,255,.3)}
-header{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:flex-end;padding:7rem 5vw 5.5rem;color:#fff;background:var(--ink);border-radius:0 0 40px 40px}
-header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,36,.35) 0%,transparent 30%,rgba(11,31,36,.82) 100%);z-index:1}
-header>div:not(.slides):not(.puntos){position:relative;z-index:2;max-width:860px}
-.slides{position:absolute;inset:0;z-index:0}
-.slides div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1);transition:opacity 1.6s ease}
-.slides div.on{opacity:1;animation:zoom 9s ease-out forwards}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.09)}}
-header h1{font-size:clamp(2.8rem,9vw,7rem);margin-bottom:1rem}
-header p{font-size:clamp(1.05rem,2vw,1.35rem);max-width:36rem;opacity:.92;margin-bottom:1.6rem}
-header h1,header p,.hero-acc,.chips{animation:sube .9s ease both}
-header p{animation-delay:.15s}.hero-acc{animation-delay:.3s}.chips{animation-delay:.45s}
-@keyframes sube{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.hero-acc{display:flex;flex-wrap:wrap;gap:.7rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
-.chips span{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.4rem 1rem;font-size:.92rem;font-weight:600}
-.puntos{position:absolute;z-index:3;right:5vw;bottom:2rem;display:flex;gap:.45rem}
-.puntos button{width:.6rem;height:.6rem;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);transition:all .3s}
-.puntos button.on{background:#fff;width:1.8rem;border-radius:99px}
-section{max-width:1160px;margin:0 auto;padding:6rem 5vw}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.8rem;margin-top:2rem}
-.stat{background:#fff;border-radius:24px;padding:1.3rem;display:flex;flex-direction:column;gap:.2rem;transition:transform .25s,box-shadow .25s}
-.stat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,36,.1)}
-.stat b{font-size:2.6rem;line-height:1;letter-spacing:-.04em}
-.stat span{font-size:.92rem;color:#51636a}
-.stat.precio{background:var(--ink);color:#fff;grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem}
-.stat.precio span{color:#b6c7cc}
-.stat.precio b{color:var(--coral)}
-.galeria{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;gap:.7rem}
-.galeria button{position:relative;border:0;padding:0;background:none;border-radius:22px;overflow:hidden;cursor:zoom-in;height:100%}
-.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
-.galeria button:hover img{transform:scale(1.07)}
-.galeria button:first-child{grid-column:span 2;grid-row:span 2}
-@media (min-width:760px){.galeria{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px}.galeria button:nth-child(4){grid-column:span 2}.galeria button:nth-child(8){grid-row:span 2}}
-.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:.6rem;list-style:none}
-.lista li{background:#fff;border-radius:18px;padding:.9rem 1rem;font-weight:500;transition:transform .25s}
-.lista li:hover{transform:translateY(-3px)}
-.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2.5rem;align-items:start}
-video{width:100%;max-width:340px;margin:0 auto;border-radius:28px;box-shadow:0 20px 50px rgba(11,31,36,.2)}
-.nota{font-size:.9rem;color:#5b6d73;margin-top:.9rem}
-.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;list-style:none;counter-reset:p}
-.pasos li{counter-increment:p;background:#fff;border-radius:26px;padding:1.5rem;transition:transform .25s}
-.pasos li:hover{transform:translateY(-4px)}
-.pasos li::before{content:"0" counter(p);display:block;font-size:3.4rem;font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--mar);margin-bottom:.6rem}
-.pasos b{display:block;font-size:1.2rem;letter-spacing:-.02em;margin-bottom:.2rem}
-.oscuro{background:var(--ink);color:#fff;border-radius:40px;margin:0 12px}
-.oscuro h2{color:#fff}
-.oscuro a{color:#7fe0e8}
-.oscuro .nota{color:#9db0b6}
-.nota-grande{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap}
-.nota-grande strong{font-size:clamp(3.4rem,9vw,5.5rem);letter-spacing:-.05em;line-height:1;color:var(--coral)}
-.barras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.9rem 3rem;margin-top:1.8rem}
-.barras div{display:grid;grid-template-columns:7.5rem 1fr 2.2rem;align-items:center;gap:.8rem;font-size:.95rem}
-.barras i{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
-.barras i::after{content:"";display:block;height:100%;width:var(--v);background:linear-gradient(90deg,#7fe0e8,var(--coral))}
-.mapa{width:100%;height:340px;border:0;border-radius:28px;margin-top:1.4rem}
-.caja{background:#fff;border-radius:28px;padding:1.6rem;box-shadow:0 20px 50px rgba(11,31,36,.08)}
-label{display:block;margin-bottom:.9rem;font-weight:600;font-size:.92rem}
-input[type=text],input[type=date],select{display:block;width:100%;font:inherit;font-weight:400;padding:.75rem .9rem;margin-top:.3rem;border:1.5px solid var(--suave);border-radius:14px;background:var(--arena);color:var(--ink)}
-input:focus,select:focus{outline:2px solid var(--mar);border-color:transparent}
-input[type=checkbox]{accent-color:var(--coral);width:1.05rem;height:1.05rem;margin-right:.3rem;vertical-align:-2px}
-.fechas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-#resumen{margin:.4rem 0 1rem;font-weight:700;color:var(--mar)}
-details{border-bottom:1.5px solid var(--suave);padding:1.1rem 0}
-details:first-of-type{border-top:1.5px solid var(--suave)}
-summary{cursor:pointer;font-weight:700;font-size:1.1rem;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+section,.interior{max-width:1200px;margin:0 auto;padding:5.5rem 5vw}
+
+/* Portada */
+.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 5vh;color:#fff;background:var(--golfo);overflow:hidden}
+.portada .foto{position:absolute;inset:0;background:url(fotos/atardecer-piscina.jpg) center/cover;animation:amanece 2.8s ease-out both}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,74,94,.45),transparent 28%,rgba(7,40,52,.88))}
+.portada>*:not(.foto){position:relative;z-index:2}
+@keyframes amanece{from{filter:brightness(.25) saturate(.4)}to{filter:none}}
+.portada>.barra{position:absolute;top:0;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;gap:.4rem;padding:1.1rem 5vw;z-index:3}
+.barra a,.barra button{color:#fff;background:rgba(7,40,52,.35);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:.45rem 1rem;text-decoration:none;font-weight:600;font-size:.95rem;backdrop-filter:blur(6px)}
+.barra a:hover,.barra button:hover{background:rgba(7,40,52,.6)}
+.portada h1{font-size:clamp(4.4rem,19vw,17rem);margin-left:-.04em}
+.portada h1 span{display:block;animation:sube 1s cubic-bezier(.2,.8,.2,1) both}
+.portada h1 span+span{animation-delay:.18s}
+@keyframes sube{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:none}}
+.portada .pie{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:1.6rem;animation:sube 1s .5s cubic-bezier(.2,.8,.2,1) both}
+.portada p{font-size:clamp(1.1rem,2vw,1.4rem);max-width:30rem;line-height:1.35}
+.btn{display:inline-block;background:var(--sol);color:var(--tinta);border:0;border-radius:99px;padding:.95rem 1.7rem;font-weight:700;text-decoration:none;transition:background .15s}
+.btn:hover{background:#ffb94d}
+
+/* Apartamento */
+.apto{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4rem;align-items:start}
+.apto .grande{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:500;line-height:1.3;letter-spacing:-.015em;max-width:34rem}
+.apto p+p{margin-top:1.4rem;max-width:34rem}
+.apto strong{font-weight:700}
+video{width:100%;max-width:340px;margin:0 auto}
+
+/* Fotos */
+.galeria{columns:3 260px;column-gap:10px}
+.galeria button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:none;break-inside:avoid;overflow:hidden;cursor:zoom-in}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.galeria button:hover img{transform:scale(1.04)}
+
+/* Un día */
+.dia{background:linear-gradient(180deg,#ddeff3 0%,#e9f1e6 30%,#f8e0ac 72%,#f1b567 100%)}
+.dia h2{color:var(--golfo)}
+.momento{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr;gap:1rem 3rem;padding:1.6rem 0}
+.momento h3{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:800;font-stretch:75%;letter-spacing:-.03em;line-height:1;color:var(--golfo)}
+.momento p{font-size:1.2rem;line-height:1.4;max-width:34rem}
+
+/* Calificaciones */
+.califica .resumen{font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:500;line-height:1.3;max-width:38rem}
+.cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.2rem 3rem;margin:2rem 0 1rem;max-width:46rem}
+.cat div{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--arena)}
+.cat dd{font-weight:700}
+.nota{font-size:.92rem;color:#4b6068;margin-top:.8rem}
+.nota a{color:var(--golfo);font-weight:600}
+
+/* Mapa */
+.donde p{max-width:34rem;font-size:1.2rem}
+.mapa{width:100%;height:360px;border:0;margin-top:1.8rem;filter:saturate(.85)}
+
+/* Preguntas */
+details{border-bottom:1px solid var(--arena);padding:1.1rem 0}
+details:first-of-type{border-top:1px solid var(--arena)}
+summary{cursor:pointer;font-weight:700;font-size:1.15rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--coral);transition:transform .3s}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--golfo);transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{margin-top:.6rem;color:#43565c;max-width:46rem}
-.flotante{position:fixed;right:1rem;bottom:1rem;z-index:6;display:flex;align-items:center;gap:.5rem;background:#25a244;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:.8rem 1.3rem;animation:pulso 2.6s infinite}
-@keyframes pulso{0%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 0 rgba(37,162,68,.55)}70%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 16px rgba(37,162,68,0)}100%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 0 rgba(37,162,68,0)}}
-footer{background:var(--ink);color:#fff;text-align:center;padding:4rem 5vw 6rem;border-radius:40px 40px 0 0;margin-top:3rem}
-footer b{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.04em;display:block;margin-bottom:.4rem}
-footer a{color:#7fe0e8}
-footer p{color:#b6c7cc}
+details p{margin-top:.6rem;max-width:42rem;color:#33505a}
+
+/* Reservar */
+.noche{background:var(--golfo);color:#fff}
+.noche .interior{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 5rem;align-items:start}
+.noche h2{color:#fff}
+.noche p.intro{font-size:1.25rem;line-height:1.4;max-width:28rem}
+.ficha{background:var(--sal);color:var(--tinta);padding:1.8rem;border-radius:6px}
+.ficha label{display:block;margin-bottom:1rem;font-weight:600;font-size:.95rem}
+.ficha input[type=text],.ficha input[type=date],.ficha select{display:block;width:100%;margin-top:.3rem;padding:.7rem .8rem;border:1.5px solid var(--arena);border-radius:6px;background:#fff;color:var(--tinta);font-weight:400}
+.ficha input[type=checkbox]{accent-color:var(--golfo);width:1.05rem;height:1.05rem;margin-right:.35rem;vertical-align:-2px}
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+#resumen{margin:.2rem 0 1rem;font-weight:700;color:var(--golfo);min-height:1.5em}
+.ficha .nota{margin-top:1rem}
+
+footer{background:var(--golfo);color:#fff;padding:0 5vw 6rem}
+footer .interior{padding:0}
+footer .fin{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,.25);padding-top:2rem;display:grid;gap:.4rem}
+footer b{font-size:1.6rem;font-weight:800;font-stretch:75%;letter-spacing:-.03em}
+footer a{color:#fff}
+footer small{color:#a9c4cc}
+
+.flotante{position:fixed;right:1rem;bottom:1rem;z-index:6;background:var(--palma);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:.8rem 1.3rem;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.flotante:hover{background:#25694a}
+
 dialog{position:fixed;inset:0;display:none;align-items:center;justify-content:center;width:100%;max-width:none;height:100%;max-height:none;border:0;background:none;margin:0}
 dialog[open]{display:flex}
-dialog::backdrop{background:rgba(11,31,36,.92)}
-dialog img{max-height:88vh;max-width:94vw;border-radius:18px}
+dialog::backdrop{background:rgba(7,40,52,.94)}
+dialog img{max-height:88vh;max-width:94vw}
 .nav-foto{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.6rem;line-height:1}
 #fant{left:.8rem}#fsig{right:.8rem}
 #fcerrar{position:absolute;top:.8rem;right:.8rem;border:0;background:rgba(255,255,255,.92);border-radius:99px;padding:.4rem 1rem}
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.js .rv.ve{opacity:1;transform:none}
-.js .barras i::after{width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
-.js .barras i.on::after{width:var(--v)}
-@media (max-width:560px){.oscuro,header,footer{border-radius:28px}.oscuro{margin:0 8px}header{border-radius:0 0 28px 28px}footer{border-radius:28px 28px 0 0}section{padding:4rem 5vw}nav{padding-left:1rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .barras i::after{width:var(--v)}}
+
+@media (max-width:820px){
+  .apto,.noche .interior{grid-template-columns:1fr;gap:2.5rem}
+  .momento{grid-template-columns:1fr;gap:.3rem}
+  section,.interior{padding:4rem 5vw}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav><b>Cabañas Marelas</b><span><button class="idioma" id="idioma">English</button> <a class="btn chico" href="#reservar" data-en="Book">Reservar</a></span></nav>
 
-<header><div class="slides" aria-hidden="true"></div><div>
-<h1 data-en="Wake up to the sound of the sea">Despierta con el sonido del mar</h1>
+<header class="portada">
+<div class="foto" role="img" aria-label="Piscina y playa de Cabañas Marelas al atardecer"></div>
+<nav class="barra">
+<button id="idioma" type="button">English</button>
+<a href="#reservar" data-en="Book">Reservar</a>
+</nav>
+<h1><span>Cabañas</span><span>Marelas</span></h1>
+<div class="pie">
 <p data-en="Beachfront apartment with pool and parking in Palo Blanco, 10 minutes from Tolú.">Apartamento frente al mar con piscina y parqueadero en Palo Blanco, a 10 minutos de Tolú.</p>
-<div class="hero-acc"><a class="btn" href="#reservar" data-en="Check availability">Consultar disponibilidad</a><a class="btn fantasma" href="#fotos" data-en="See photos">Ver fotos</a></div>
-<div class="chips"><span data-en="★ 4.84 on Airbnb">★ 4,84 en Airbnb</span><span data-en="Beachfront">Frente al mar</span><span data-en="Pool + parking">Piscina + parqueadero</span><span data-en="Pets welcome">Mascotas bienvenidas</span></div>
-</div><div class="puntos" id="puntos"></div></header>
-
-<section>
-<h2 data-en="Your place on the beach">Tu lugar en la playa</h2>
-<p data-en="An apartment inside a gated beachfront complex, with direct access to the beach. Ideal for families or groups of friends. Superhost on Airbnb, rated 4.84 out of 5 in 44 reviews.">Un apartamento dentro de un conjunto cerrado frente al mar, con acceso directo a la playa. Ideal para familias o grupos de amigos. Superanfitrión en Airbnb, con 4,84 de 5 en 44 reseñas.</p>
-<div class="stats">
-<div class="stat"><b>5</b><span data-en="guests">huéspedes</span></div>
-<div class="stat"><b>1</b><span data-en="bedroom · 2 double beds">habitación · 2 camas dobles</span></div>
-<div class="stat"><b>+1</b><span data-en="sofa bed in the living room">sofá cama en la sala</span></div>
-<div class="stat"><b>1</b><span data-en="bathroom">baño</span></div>
+<a class="btn" href="#reservar" data-en="Check availability">Consultar disponibilidad</a>
 </div>
+</header>
+
+<main>
+<section class="apto">
+<div>
+<h2 data-en="The apartment">El apartamento</h2>
+<p class="grande" data-en="Inside a gated complex facing the sea, with direct access to the beach. A bedroom with two double beds and air conditioning, a sofa bed in the living room, an equipped kitchen and one bathroom: room for a family or a group of friends, up to five people.">Dentro de un conjunto cerrado frente al mar, con acceso directo a la playa. Un cuarto con dos camas dobles y aire acondicionado, sofá cama en la sala, cocina equipada y un baño: cabe una familia o un grupo de amigos, hasta cinco personas.</p>
+<p data-en="Also included: WiFi, TV, free parking, the shared pool, the palm-roof terrace and gardens. Pets are welcome.">También incluye WiFi, televisor, parqueadero gratis, la piscina compartida, el kiosco con terraza y los jardines. Se admiten mascotas.</p>
+<p data-en="Good to know: there is no hot water. The kitchen uses a gas cylinder, replaced right away if it runs out. Check-in is from 3:00 p.m. and check-out before 12:00 noon.">Ten en cuenta: no hay agua caliente. La cocina funciona con gas de cilindro y se repone de inmediato si se acaba. La llegada es desde las 3:00 p.m. y la salida antes de las 12:00 del día.</p>
+</div>
+<video src="fotos/recorrido.mp4" poster="fotos/recorrido.jpg" controls muted loop playsinline preload="none" aria-label="Recorrido en video por el conjunto"></video>
 </section>
 
-<section>
-<h2 data-en="How to book">Cómo reservar</h2>
-<ol class="pasos">
-<li><b data-en="Pick your dates">Elige tus fechas</b><span data-en="Choose arrival, departure and number of guests below.">Elige llegada, salida y cuántos son.</span></li>
-<li><b data-en="Message us">Escríbenos</b><span data-en="One tap opens WhatsApp with your request ready to send.">Con un toque se abre WhatsApp con tu solicitud lista para enviar.</span></li>
-<li><b data-en="We confirm">Te confirmamos</b><span data-en="We check availability and give you the final price and how to pay the deposit.">Revisamos disponibilidad y te damos el precio final y cómo pagar el anticipo.</span></li>
-</ol>
-</section>
-
-<section id="fotos">
-<h2 data-en="Photos">Fotos</h2>
+<section id="fotos" class="interior-fotos">
+<h2 data-en="The place">El lugar</h2>
 <div class="galeria" id="galeria"></div>
 </section>
 
-<section class="dos">
-<div>
-<h2 data-en="What you get">Lo que encuentras</h2>
-<ul class="lista">
-<li data-en="🌊 Sea view and direct beach access">🌊 Vista y acceso directo al mar</li>
-<li data-en="🏊 Shared pool">🏊 Piscina compartida</li>
-<li data-en="🛖 Palm-roof terrace">🛖 Kiosco con terraza</li>
-<li data-en="❄️ Air conditioning">❄️ Aire acondicionado</li>
-<li data-en="📶 WiFi (86 Mbps)">📶 WiFi (86 Mbps)</li>
-<li data-en="📺 TV">📺 Televisor</li>
-<li data-en="🍳 Equipped kitchen">🍳 Cocina equipada</li>
-<li data-en="🚗 Free parking">🚗 Parqueadero gratis</li>
-<li data-en="🐾 Pets welcome">🐾 Se admiten mascotas</li>
-</ul>
-<p class="nota" data-en="Good to know: there is no hot water. The kitchen uses a gas cylinder, replaced right away if it runs out. Check-in from 3:00 p.m., check-out before 12:00 noon.">Ten en cuenta: no hay agua caliente. La cocina funciona con gas de cilindro y se repone de inmediato si se agota. Llegada desde las 3:00 p.m. y salida antes de las 12:00 del día.</p>
-</div>
-<video src="fotos/recorrido.mp4" poster="fotos/recorrido.jpg" controls muted loop playsinline preload="none"></video>
-</section>
-
-<div class="oscuro">
+<div class="dia">
 <section>
-<h2 data-en="What guests say">Lo que dicen los huéspedes</h2>
-<p class="nota-grande"><strong>4,84</strong><span data-en="out of 5 · 44 reviews on Airbnb · Superhost">de 5 · 44 reseñas en Airbnb · Superanfitrión</span></p>
-<p class="nota-grande"><strong>5,0</strong><span><span data-en="out of 5 · 3 reviews on Google · ">de 5 · 3 opiniones en Google · </span><a href="https://maps.app.goo.gl/QDuBcRReJFf3cSxc9" target="_blank" rel="noopener" data-en="See them">Verlas</a></span></p>
-<div class="barras">
-<div><span data-en="Cleanliness">Limpieza</span><i style="--v:94%"></i><b>4,7</b></div>
-<div><span data-en="Accuracy">Exactitud</span><i style="--v:96%"></i><b>4,8</b></div>
-<div><span data-en="Check-in">Llegada</span><i style="--v:100%"></i><b>5,0</b></div>
-<div><span data-en="Communication">Comunicación</span><i style="--v:100%"></i><b>5,0</b></div>
-<div><span data-en="Location">Ubicación</span><i style="--v:94%"></i><b>4,7</b></div>
-<div><span data-en="Value">Precio</span><i style="--v:96%"></i><b>4,8</b></div>
-</div>
-<p class="nota" data-en="Ratings as of December 17, 2026.">Calificaciones al 17 de diciembre de 2026.</p>
+<h2 data-en="A day in Palo Blanco">Un día en Palo Blanco</h2>
+<div class="momento"><h3 data-en="Dawn">Al amanecer</h3><p data-en="Wake up to the sound of the sea and walk along Palo Blanco beach, a few steps away.">Despiertas con el sonido del mar y caminas por la playa de Palo Blanco, a pocos pasos.</p></div>
+<div class="momento"><h3 data-en="Morning">En la mañana</h3><p data-en="The shared pool sits next to the beach, and the complex opens straight onto the sea.">La piscina compartida queda junto a la playa, y el conjunto abre directo al mar.</p></div>
+<div class="momento"><h3 data-en="Midday">Al mediodía</h3><p data-en="Santiago de Tolú is 10 minutes away and Coveñas 20. Restaurants nearby serve fresh fish, coconut rice and patacones.">Santiago de Tolú queda a 10 minutos y Coveñas a 20. Cerca hay restaurantes de pescado fresco, arroz con coco y patacones.</p></div>
+<div class="momento"><h3 data-en="Afternoon">En la tarde</h3><p data-en="La Caimanera wetland is 15 minutes away. The San Bernardo Islands are 30 to 45 minutes away, with kayaking and snorkeling.">La Ciénaga de La Caimanera está a 15 minutos. Las Islas de San Bernardo, a 30 o 45, con kayak y snorkel.</p></div>
+<div class="momento"><h3 data-en="Sunset">Al atardecer</h3><p data-en="Spend it on the terrace-bar kiosk or in the chairs facing the sea.">Lo pasas en el kiosco con terraza-bar o en las sillas frente al mar.</p></div>
 </section>
 </div>
 
-<section>
-<h2 data-en="Nearby">Qué hacer cerca</h2>
-<ul class="lista">
-<li data-en="🏖️ Palo Blanco beach: a few steps">🏖️ Playa de Palo Blanco: a pocos pasos</li>
-<li data-en="🏘️ Santiago de Tolú: 10 min">🏘️ Santiago de Tolú: 10 min</li>
-<li data-en="🌿 La Caimanera wetland: 15 min">🌿 Ciénaga La Caimanera: 15 min</li>
-<li data-en="⛵ Coveñas: 20 min">⛵ Coveñas: 20 min</li>
-<li data-en="🐠 San Bernardo Islands: 30–45 min">🐠 Islas de San Bernardo: 30 a 45 min</li>
-<li data-en="🍤 Seafood restaurants close by">🍤 Restaurantes de pescado fresco cerca</li>
-</ul>
-<iframe class="mapa" title="Mapa" src="https://maps.google.com/maps?q=9.4848258,-75.5986581&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<section class="califica">
+<h2 data-en="What guests say">Lo que dicen quienes se hospedaron</h2>
+<p class="resumen" data-en="Rated 4.84 out of 5 on Airbnb across 44 reviews, and 5.0 out of 5 on Google across 3 reviews. Superhost on Airbnb.">Calificación de 4,84 sobre 5 en Airbnb con 44 reseñas, y 5,0 sobre 5 en Google con 3 opiniones. Superanfitrión en Airbnb.</p>
+<dl class="cat">
+<div><dt data-en="Cleanliness">Limpieza</dt><dd>4,7</dd></div>
+<div><dt data-en="Accuracy of the listing">Exactitud del anuncio</dt><dd>4,8</dd></div>
+<div><dt data-en="Check-in">Llegada</dt><dd>5,0</dd></div>
+<div><dt data-en="Communication">Comunicación</dt><dd>5,0</dd></div>
+<div><dt data-en="Location">Ubicación</dt><dd>4,7</dd></div>
+<div><dt data-en="Value for money">Relación calidad-precio</dt><dd>4,8</dd></div>
+</dl>
+<p class="nota"><span data-en="Airbnb ratings as of December 17, 2026.">Calificaciones de Airbnb al 17 de diciembre de 2026.</span> <a href="https://maps.app.goo.gl/QDuBcRReJFf3cSxc9" target="_blank" rel="noopener" data-en="Read the Google reviews">Leer las opiniones en Google</a></p>
+</section>
+
+<section class="donde">
+<h2 data-en="How to get here">Cómo llegar</h2>
+<p data-en="We are in Palo Blanco, Santiago de Tolú, Sucre, on the Gulf of Morrosquillo.">Estamos en Palo Blanco, Santiago de Tolú, Sucre, sobre el Golfo de Morrosquillo.</p>
+<iframe class="mapa" title="Mapa de Cabañas Marelas" src="https://maps.google.com/maps?q=9.4848258,-75.5986581&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 <p class="nota"><a href="https://maps.app.goo.gl/QDuBcRReJFf3cSxc9" target="_blank" rel="noopener" data-en="Open in Google Maps and get directions">Abrir en Google Maps y ver cómo llegar</a></p>
-</section>
-
-<section id="reservar">
-<div class="dos">
-<div>
-<h2 data-en="Check availability and book">Consulta y reserva por WhatsApp</h2>
-<p data-en="Tell us your dates and we reply with availability, the final price and how to pay the deposit.">Cuéntanos tus fechas y te respondemos con la disponibilidad, el precio final y cómo pagar el anticipo.</p>
-</div>
-<form class="caja" id="form">
-<div class="fechas">
-<label><span data-en="Arrival">Llegada</span><input type="date" id="llegada" required></label>
-<label><span data-en="Departure">Salida</span><input type="date" id="salida" required></label>
-</div>
-<label><span data-en="Your name">Tu nombre</span><input type="text" id="nombre" autocomplete="name"></label>
-<label><span data-en="Guests">Huéspedes</span><select id="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
-<label><input type="checkbox" id="mascota"> <span data-en="I'm bringing a pet">Voy con mascota</span></label>
-<p id="resumen" aria-live="polite"></p>
-<button class="btn" type="submit" data-en="Send request on WhatsApp">Enviar solicitud por WhatsApp</button>
-<p class="nota" data-en="Your booking is not held until we confirm it by WhatsApp.">La reserva no queda apartada hasta que te la confirmemos por WhatsApp.</p>
-</form>
-</div>
 </section>
 
 <section>
@@ -241,34 +203,64 @@ dialog img{max-height:88vh;max-width:94vw;border-radius:18px}
 <details><summary data-en="How much does it cost?">¿Cuánto cuesta?</summary><p data-en="The price depends on your dates. Send us your request on WhatsApp and we reply with the price.">El precio depende de tus fechas. Envíanos tu solicitud por WhatsApp y te respondemos con el valor.</p></details>
 </section>
 
-<a class="flotante" href="https://wa.me/573043315587?text=%C2%A1Hola!%20Quiero%20informaci%C3%B3n%20sobre%20Caba%C3%B1as%20Marelas." target="_blank" rel="noopener" aria-label="WhatsApp">💬 <span data-en="WhatsApp">WhatsApp</span></a>
+<div class="noche" id="reservar">
+<div class="interior">
+<div>
+<h2 data-en="Write to us with your dates">Escríbenos con tus fechas</h2>
+<p class="intro" data-en="We check availability and reply on WhatsApp with the final price and how to pay the deposit.">Revisamos la disponibilidad y te respondemos por WhatsApp con el precio final y cómo pagar el anticipo.</p>
+</div>
+<form class="ficha" id="form">
+<div class="fechas">
+<label><span data-en="Arrival">Llegada</span><input type="date" id="llegada" required></label>
+<label><span data-en="Departure">Salida</span><input type="date" id="salida" required></label>
+</div>
+<label><span data-en="Your name">Tu nombre</span><input type="text" id="nombre" autocomplete="name"></label>
+<label><span data-en="Guests">Huéspedes</span><select id="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label><input type="checkbox" id="mascota"> <span data-en="I'm bringing a pet">Voy con mascota</span></label>
+<p id="resumen" aria-live="polite"></p>
+<button class="btn" type="submit" data-en="Send request on WhatsApp">Enviar solicitud por WhatsApp</button>
+<p class="nota" data-en="Your booking is not held until we confirm it by WhatsApp.">La reserva no queda apartada hasta que te la confirmemos por WhatsApp.</p>
+</form>
+</div>
+</div>
+</main>
 
 <footer>
-<p><b>Cabañas Marelas</b> · Palo Blanco, Tolú, Sucre, Colombia</p>
-<p><a href="https://wa.me/573043315587" target="_blank" rel="noopener">WhatsApp +57 304 331 5587</a></p>
-<p><a href="https://www.instagram.com/marelas_cabanas/" target="_blank" rel="noopener" data-en="Follow us on Instagram @marelas_cabanas">Síguenos en Instagram @marelas_cabanas</a></p>
-<p><small data-en="Registration No. 196052">Registro N.º 196052</small></p>
+<div class="fin">
+<b>Cabañas Marelas</b>
+<span>Palo Blanco, Santiago de Tolú, Sucre, Colombia</span>
+<a href="https://wa.me/573043315587" target="_blank" rel="noopener">WhatsApp +57 304 331 5587</a>
+<a href="https://www.instagram.com/marelas_cabanas/" target="_blank" rel="noopener" data-en="Follow us on Instagram @marelas_cabanas">Síguenos en Instagram @marelas_cabanas</a>
+<small data-en="Registration No. 196052">Registro N.º 196052</small>
+</div>
 </footer>
+
+<a class="flotante" href="https://wa.me/573043315587?text=%C2%A1Hola!%20Quiero%20informaci%C3%B3n%20sobre%20Caba%C3%B1as%20Marelas." target="_blank" rel="noopener" data-en="WhatsApp">WhatsApp</a>
 
 <dialog id="visor"><button id="fcerrar" aria-label="Cerrar">✕</button><button class="nav-foto" id="fant" aria-label="Anterior">‹</button><img alt=""><button class="nav-foto" id="fsig" aria-label="Siguiente">›</button></dialog>
 
 <script>
 const $=id=>document.getElementById(id);
 let en=false;
-const fotos=[["atardecer-piscina","Piscina al atardecer","Pool at sunset"],["piscina","Piscina","Pool"],["atardecer-mar","Atardecer frente al mar","Sunset by the sea"],["kiosco","Kiosco con vista al mar","Terrace with sea view"],["terraza-piscina","Terraza de la piscina","Pool deck"],["piscina-palmeras","Zona de la piscina","Pool area"],["comedor","Comedor del conjunto","Shared dining area"],["habitacion","Habitación con dos camas dobles","Bedroom with two double beds"],["sala","Sala con sofá cama","Living room with sofa bed"],["cocina-sala","Comedor y sala del apartamento","Apartment dining and living area"],["bano","Baño","Bathroom"]];
-let actual=0;
-const miniaturas=[];
-function ver(k){
-  actual=(k+fotos.length)%fotos.length;
-  const v=$("visor").querySelector("img"),i=miniaturas[actual];
-  v.src=i.src;v.alt=i.alt;
-}
-fotos.forEach(([n,es,ing],k)=>{
+const fotos=[
+ ["atardecer-piscina","Piscina al atardecer","Pool at sunset",1.5],
+ ["habitacion","Habitación con dos camas dobles","Bedroom with two double beds",.75],
+ ["piscina","Piscina","Pool",1.5],
+ ["kiosco","Kiosco con vista al mar","Terrace with sea view",1.5],
+ ["sala","Sala con sofá cama","Living room with sofa bed",.75],
+ ["atardecer-mar","Atardecer frente al mar","Sunset by the sea",1.5],
+ ["terraza-piscina","Terraza de la piscina","Pool deck",1.5],
+ ["cocina-sala","Comedor y sala del apartamento","Apartment dining and living area",.75],
+ ["piscina-palmeras","Zona de la piscina","Pool area",1.5],
+ ["comedor","Comedor del conjunto","Shared dining area",1.5],
+ ["bano","Baño","Bathroom",.75]
+];
+let actual=0;const miniaturas=[];
+function ver(k){actual=(k+fotos.length)%fotos.length;const v=$("visor").querySelector("img"),i=miniaturas[actual];v.src=i.src;v.alt=i.alt}
+fotos.forEach(([n,es,ing,r],k)=>{
   const b=document.createElement("button"),i=new Image();
-  i.src=`fotos/${n}.jpg`;i.alt=es;i.loading="lazy";i.dataset.es=es;i.dataset.ing=ing;
-  miniaturas.push(i);
-  b.append(i);b.onclick=()=>{ver(k);$("visor").showModal()};
-  $("galeria").append(b);
+  i.src=`fotos/${n}.jpg`;i.alt=es;i.loading="lazy";i.dataset.es=es;i.dataset.ing=ing;i.style.aspectRatio=r;
+  miniaturas.push(i);b.append(i);b.onclick=()=>{ver(k);$("visor").showModal()};$("galeria").append(b);
 });
 $("visor").onclick=e=>{if(e.target===$("visor"))$("visor").close()};
 $("fcerrar").onclick=()=>$("visor").close();
@@ -299,44 +291,6 @@ $("form").onsubmit=e=>{
     :`¡Hola! Quiero consultar disponibilidad en Cabañas Marelas.${nom?"\nNombre: "+nom:""}\nLlegada: ${bonita(l)}\nSalida: ${bonita(s)}\nNoches: ${noches()}\nHuéspedes: ${p}${pet?"\nVoy con mascota":""}`;
   window.open("https://wa.me/573043315587?text="+encodeURIComponent(t),"_blank","noopener");
 };
-/* Portada con fotos que cambian */
-const portada=["atardecer-piscina","atardecer-mar","piscina-palmeras","kiosco"];
-const cont=document.querySelector(".slides"),pts=$("puntos");let cur=0,timer;
-portada.forEach((n,k)=>{
-  const d=document.createElement("div");d.style.backgroundImage=`url(fotos/${n}.jpg)`;cont.append(d);
-  const b=document.createElement("button");b.setAttribute("aria-label","Foto "+(k+1));b.onclick=()=>{mostrar(k);reiniciar()};pts.append(b);
-});
-function mostrar(k){cur=k;[...cont.children].forEach((d,i)=>d.classList.toggle("on",i===k));[...pts.children].forEach((d,i)=>d.classList.toggle("on",i===k))}
-function reiniciar(){clearInterval(timer);timer=setInterval(()=>mostrar((cur+1)%portada.length),6000)}
-mostrar(0);reiniciar();
-
-/* Aparecer al bajar, contadores y barras */
-const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-document.querySelectorAll("section>*,.pasos li,.lista li,.barras div,details,.stat").forEach((e,i)=>{
-  e.classList.add("rv");e.style.transitionDelay=(Array.from(e.parentNode.children).indexOf(e)%8)*70+"ms";
-});
-function revelar(e){
-  e.classList.add("ve");setTimeout(()=>e.style.transitionDelay="",1500);
-  if(e.classList.contains("barras"))e.querySelectorAll("i").forEach(i=>i.classList.add("on"));
-  if(e.classList.contains("nota-grande"))contar(e.querySelector("strong"));
-}
-let pend=[...document.querySelectorAll(".rv")],ocupado=false;
-function mirar(){
-  ocupado=false;const h=innerHeight*0.92;
-  pend=pend.filter(e=>{const r=e.getBoundingClientRect();if(r.top<h&&r.bottom>0){revelar(e);return false}return true});
-}
-const pedir=()=>{if(pend.length)mirar()};
-addEventListener("scroll",pedir,{passive:true});addEventListener("resize",pedir);mirar();
-function contar(el){
-  if(quieto||el.dataset.hecho)return;el.dataset.hecho=1;
-  const fin=parseFloat(el.textContent.replace(",",".")),dec=(el.textContent.split(",")[1]||"").length,t0=performance.now();
-  (function paso(t){const k=Math.min(1,(t-t0)/1400),v=fin*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec).replace(".",",");if(k<1)requestAnimationFrame(paso)})(t0);
-}
-
-/* Menú con sombra y video que se reproduce solo al verse */
-addEventListener("scroll",()=>document.querySelector("nav").classList.toggle("sombra",scrollY>20),{passive:true});
-const vid=document.querySelector("video");
-if(vid&&!quieto)new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?vid.play().catch(()=>{}):vid.pause()),{threshold:.6}).observe(vid);
 
 document.querySelectorAll("[data-en]").forEach(x=>x.dataset.es=x.textContent);
 $("idioma").onclick=()=>{
@@ -346,6 +300,9 @@ $("idioma").onclick=()=>{
   $("idioma").textContent=en?"Español":"English";
   resumen();
 };
+
+const vid=document.querySelector("video");
+if(vid&&!matchMedia("(prefers-reduced-motion:reduce)").matches)new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?vid.play().catch(()=>{}):vid.pause()),{threshold:.6}).observe(vid);
 </script>
 </body>
 </html>
