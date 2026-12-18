@@ -47,6 +47,7 @@ video{width:100%;max-width:340px;margin:0 auto;border-radius:14px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
 .cal small{color:#6d7a78}
 .cal button{border:0;background:var(--arena);border-radius:8px;aspect-ratio:1;color:var(--tinta)}
+.mes button:disabled{opacity:.35;cursor:default}
 .cal button:disabled{background:none;color:#b7b2a6;text-decoration:line-through;cursor:default}
 .cal .rango{background:#bfe0dd}.cal .punta{background:var(--mar);color:#fff}
 label{display:block;margin-bottom:.8rem}
@@ -171,6 +172,7 @@ details p{margin-top:.5rem}
 <div class="mes"><button id="ant" aria-label="Mes anterior">‹</button><b id="titulo"></b><button id="sig" aria-label="Mes siguiente">›</button></div>
 <div class="cal" id="cal"></div>
 <p class="nota" data-en="Tap your arrival day, then your departure day.">Toca el día de llegada y luego el de salida.</p>
+<p class="nota" id="aviso"></p>
 </div>
 <form class="caja" id="form">
 <label><span data-en="Your name">Tu nombre</span><input type="text" id="nombre" autocomplete="name"></label>
@@ -240,6 +242,10 @@ function pintar(){
   const loc=en?"en-US":"es-CO",y=vista.getFullYear(),m=vista.getMonth();
   $("titulo").textContent=vista.toLocaleDateString(loc,{month:"long",year:"numeric"});
   $("ant").disabled=iso(vista)<=hoy;
+  $("sig").disabled=!!window.LIMITE&&iso(new Date(y,m+1,1))>window.LIMITE;
+  if(window.ACTUALIZADO)$("aviso").textContent=en
+    ?`Availability updated on ${bonita(window.ACTUALIZADO)}. For later dates, message us.`
+    :`Disponibilidad actualizada el ${bonita(window.ACTUALIZADO)}. Para fechas posteriores, escríbenos.`;
   const c=$("cal");c.innerHTML="";
   (en?["Mo","Tu","We","Th","Fr","Sa","Su"]:["Lu","Ma","Mi","Ju","Vi","Sá","Do"]).forEach(d=>c.insertAdjacentHTML("beforeend",`<small>${d}</small>`));
   for(let i=(vista.getDay()+6)%7;i>0;i--)c.append(document.createElement("span"));
@@ -247,7 +253,7 @@ function pintar(){
     const s=iso(new Date(y,m,d)),b=document.createElement("button");
     b.type="button";b.textContent=d;b.setAttribute("aria-label",bonita(s));
     const comoSalida=llegada&&!salida&&s>llegada&&libre(llegada,s);
-    b.disabled=s<hoy||(ocupado(s)&&!comoSalida);
+    b.disabled=s<hoy||(ocupado(s)&&!comoSalida)||(window.LIMITE&&s>window.LIMITE);
     if(s===llegada||s===salida)b.className="punta";
     else if(salida&&s>llegada&&s<salida)b.className="rango";
     b.onclick=()=>{
