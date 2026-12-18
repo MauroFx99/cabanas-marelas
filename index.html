@@ -15,120 +15,136 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Cabañas Marelas","description":"Apartamento frente al mar con piscina compartida, parqueadero y acceso directo a la playa en Palo Blanco, Santiago de Tolú.","telephone":"+573043315587","image":"https://maurofx99.github.io/cabanas-marelas/fotos/atardecer-piscina.jpg","url":"https://maurofx99.github.io/cabanas-marelas/","priceRange":"Desde $190.000 COP","petsAllowed":true,"geo":{"@type":"GeoCoordinates","latitude":9.4848258,"longitude":-75.5986581},"hasMap":"https://maps.app.goo.gl/QDuBcRReJFf3cSxc9","address":{"@type":"PostalAddress","addressLocality":"Palo Blanco, Santiago de Tolú","addressRegion":"Sucre","addressCountry":"CO"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina","value":true},{"@type":"LocationFeatureSpecification","name":"Acceso a la playa","value":true},{"@type":"LocationFeatureSpecification","name":"Parqueadero gratis","value":true},{"@type":"LocationFeatureSpecification","name":"WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Aire acondicionado","value":true}]}
 </script>
-<style>
-:root{--mar:#0d4f5c;--arena:#fbf6ec;--coral:#d9563a;--tinta:#22302f;--suave:#e9dfcb}
+<style>:root{--ink:#0b1f24;--mar:#0e7c86;--arena:#f5f0e7;--coral:#ff6b4a;--suave:#e4dccd;--blanco:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--arena);color:var(--tinta);line-height:1.6}
-h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;font-weight:600}
-h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--mar);margin-bottom:1rem}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--arena);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2rem,5.2vw,3.6rem);margin-bottom:1.2rem}
 img,video{display:block;max-width:100%}
-nav{position:sticky;top:0;z-index:5;background:var(--arena);border-bottom:1px solid var(--suave);display:flex;justify-content:space-between;align-items:center;padding:.7rem 4vw;flex-wrap:wrap;gap:.6rem}
-nav b{font-family:Georgia,serif;color:var(--mar);font-size:1.05rem;white-space:nowrap}
-nav span{display:flex;gap:.4rem;align-items:center}
 button{font:inherit;cursor:pointer}
-.idioma{border:1px solid var(--mar);background:none;color:var(--mar);border-radius:99px;padding:.25rem .9rem}
-.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:99px;padding:.8rem 1.6rem;font-weight:600;text-decoration:none}
-header{position:relative;overflow:hidden;min-height:82vh;display:flex;align-items:flex-end;padding:8vw 5vw;color:#fff;background:#0d4f5c}
-header::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.72));z-index:1}
-header>div:not(.slides):not(.puntos){position:relative;z-index:2}
+a{color:var(--mar)}
+nav{position:fixed;z-index:20;top:12px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem .6rem .55rem 1.3rem;border-radius:99px;background:rgba(255,255,255,.68);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.7);transition:box-shadow .3s,background .3s}
+nav.sombra{background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(11,31,36,.14)}
+nav b{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;white-space:nowrap}
+nav span{display:flex;gap:.4rem;align-items:center}
+.idioma{border:0;background:transparent;color:var(--ink);border-radius:99px;padding:.45rem .9rem;font-weight:600}
+.idioma:hover{background:rgba(11,31,36,.07)}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:99px;padding:.95rem 1.7rem;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,107,74,.4)}
+.btn.chico{padding:.55rem 1.2rem}
+.btn.fantasma{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.45)}
+.btn.fantasma:hover{box-shadow:none;background:rgba(255,255,255,.3)}
+header{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:flex-end;padding:7rem 5vw 5.5rem;color:#fff;background:var(--ink);border-radius:0 0 40px 40px}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,36,.35) 0%,transparent 30%,rgba(11,31,36,.82) 100%);z-index:1}
+header>div:not(.slides):not(.puntos){position:relative;z-index:2;max-width:860px}
 .slides{position:absolute;inset:0;z-index:0}
 .slides div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1);transition:opacity 1.6s ease}
 .slides div.on{opacity:1;animation:zoom 9s ease-out forwards}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.09)}}
-header h1,header p,header .btn{animation:sube .9s ease both}
-header p{animation-delay:.2s}header .btn{animation-delay:.4s}
-@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.puntos{position:absolute;z-index:3;right:5vw;bottom:1.4rem;display:flex;gap:.45rem}
-.puntos button{width:.6rem;height:.6rem;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5)}
-.puntos button.on{background:#fff;transform:scale(1.3)}
-header h1{font-size:clamp(2.2rem,7vw,4.2rem)}
-header p{font-size:1.15rem;margin:.6rem 0 1.2rem;max-width:34rem}
-section{max-width:1060px;margin:0 auto;padding:3.5rem 5vw}
-.datos{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin-top:1.2rem}
-.datos li{background:#fff;border:1px solid var(--suave);border-radius:99px;padding:.35rem .9rem}
-.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:.7rem}
-.galeria button{border:0;padding:0;background:none;border-radius:12px;overflow:hidden}
-.galeria img{width:100%;height:230px;object-fit:cover}
-.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:.5rem 1.5rem;list-style:none}
-.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2rem;align-items:start}
-video{width:100%;max-width:340px;margin:0 auto;border-radius:14px}
-.caja{background:#fff;border:1px solid var(--suave);border-radius:16px;padding:1.2rem}
-.mes{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
-#titulo::first-letter{text-transform:uppercase}
-.mes button{border:1px solid var(--suave);background:none;border-radius:8px;width:2.4rem;height:2.4rem}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
-.cal small{color:#6d7a78}
-.cal button{border:0;background:var(--arena);border-radius:8px;aspect-ratio:1;color:var(--tinta)}
-.cal button:disabled{background:none;color:#b7b2a6;text-decoration:line-through;cursor:default}
-.cal .rango{background:#bfe0dd}.cal .punta{background:var(--mar);color:#fff}
-label{display:block;margin-bottom:.8rem}
-input[type=text],select{display:block;width:100%;font:inherit;padding:.55rem;border:1px solid var(--suave);border-radius:8px;background:#fff}
-#resumen{margin:.6rem 0 1rem;font-weight:600}
-.mapa{width:100%;height:320px;border:0;border-radius:14px;margin-top:1.2rem}
+header h1{font-size:clamp(2.8rem,9vw,7rem);margin-bottom:1rem}
+header p{font-size:clamp(1.05rem,2vw,1.35rem);max-width:36rem;opacity:.92;margin-bottom:1.6rem}
+header h1,header p,.hero-acc,.chips{animation:sube .9s ease both}
+header p{animation-delay:.15s}.hero-acc{animation-delay:.3s}.chips{animation-delay:.45s}
+@keyframes sube{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-acc{display:flex;flex-wrap:wrap;gap:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.chips span{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.4rem 1rem;font-size:.92rem;font-weight:600}
+.puntos{position:absolute;z-index:3;right:5vw;bottom:2rem;display:flex;gap:.45rem}
+.puntos button{width:.6rem;height:.6rem;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);transition:all .3s}
+.puntos button.on{background:#fff;width:1.8rem;border-radius:99px}
+section{max-width:1160px;margin:0 auto;padding:6rem 5vw}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.8rem;margin-top:2rem}
+.stat{background:#fff;border-radius:24px;padding:1.3rem;display:flex;flex-direction:column;gap:.2rem;transition:transform .25s,box-shadow .25s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,36,.1)}
+.stat b{font-size:2.6rem;line-height:1;letter-spacing:-.04em}
+.stat span{font-size:.92rem;color:#51636a}
+.stat.precio{background:var(--ink);color:#fff;grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem}
+.stat.precio span{color:#b6c7cc}
+.stat.precio b{color:var(--coral)}
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;gap:.7rem}
+.galeria button{position:relative;border:0;padding:0;background:none;border-radius:22px;overflow:hidden;cursor:zoom-in;height:100%}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.galeria button:hover img{transform:scale(1.07)}
+.galeria button:first-child{grid-column:span 2;grid-row:span 2}
+@media (min-width:760px){.galeria{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px}.galeria button:nth-child(4){grid-column:span 2}.galeria button:nth-child(8){grid-row:span 2}}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:.6rem;list-style:none}
+.lista li{background:#fff;border-radius:18px;padding:.9rem 1rem;font-weight:500;transition:transform .25s}
+.lista li:hover{transform:translateY(-3px)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2.5rem;align-items:start}
+video{width:100%;max-width:340px;margin:0 auto;border-radius:28px;box-shadow:0 20px 50px rgba(11,31,36,.2)}
+.nota{font-size:.9rem;color:#5b6d73;margin-top:.9rem}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;list-style:none;counter-reset:p}
+.pasos li{counter-increment:p;background:#fff;border-radius:26px;padding:1.5rem;transition:transform .25s}
+.pasos li:hover{transform:translateY(-4px)}
+.pasos li::before{content:"0" counter(p);display:block;font-size:3.4rem;font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--mar);margin-bottom:.6rem}
+.pasos b{display:block;font-size:1.2rem;letter-spacing:-.02em;margin-bottom:.2rem}
+.oscuro{background:var(--ink);color:#fff;border-radius:40px;margin:0 12px}
+.oscuro h2{color:#fff}
+.oscuro a{color:#7fe0e8}
+.oscuro .nota{color:#9db0b6}
+.nota-grande{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap}
+.nota-grande strong{font-size:clamp(3.4rem,9vw,5.5rem);letter-spacing:-.05em;line-height:1;color:var(--coral)}
+.barras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.9rem 3rem;margin-top:1.8rem}
+.barras div{display:grid;grid-template-columns:7.5rem 1fr 2.2rem;align-items:center;gap:.8rem;font-size:.95rem}
+.barras i{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.barras i::after{content:"";display:block;height:100%;width:var(--v);background:linear-gradient(90deg,#7fe0e8,var(--coral))}
+.mapa{width:100%;height:340px;border:0;border-radius:28px;margin-top:1.4rem}
+.caja{background:#fff;border-radius:28px;padding:1.6rem;box-shadow:0 20px 50px rgba(11,31,36,.08)}
+label{display:block;margin-bottom:.9rem;font-weight:600;font-size:.92rem}
+input[type=text],input[type=date],select{display:block;width:100%;font:inherit;font-weight:400;padding:.75rem .9rem;margin-top:.3rem;border:1.5px solid var(--suave);border-radius:14px;background:var(--arena);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--mar);border-color:transparent}
+input[type=checkbox]{accent-color:var(--coral);width:1.05rem;height:1.05rem;margin-right:.3rem;vertical-align:-2px}
 .fechas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-input[type=date]{display:block;width:100%;font:inherit;padding:.55rem;border:1px solid var(--suave);border-radius:8px;background:#fff}
-.nota{font-size:.9rem;color:#5d6a68;margin-top:.8rem}
-footer{background:var(--mar);color:#fff;text-align:center;padding:2.5rem 5vw 5.5rem}
-footer a{color:#fff}
-dialog{border:0;background:none;margin:auto;max-width:96vw;max-height:94vh}
-dialog::backdrop{background:rgba(0,0,0,.85)}
-dialog img{max-height:90vh;border-radius:10px}
-dialog{position:fixed;inset:0;display:none;align-items:center;justify-content:center;width:100%;max-width:none;height:100%;max-height:none}
+#resumen{margin:.4rem 0 1rem;font-weight:700;color:var(--mar)}
+details{border-bottom:1.5px solid var(--suave);padding:1.1rem 0}
+details:first-of-type{border-top:1.5px solid var(--suave)}
+summary{cursor:pointer;font-weight:700;font-size:1.1rem;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--coral);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:.6rem;color:#43565c;max-width:46rem}
+.flotante{position:fixed;right:1rem;bottom:1rem;z-index:6;display:flex;align-items:center;gap:.5rem;background:#25a244;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:.8rem 1.3rem;animation:pulso 2.6s infinite}
+@keyframes pulso{0%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 0 rgba(37,162,68,.55)}70%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 16px rgba(37,162,68,0)}100%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 0 rgba(37,162,68,0)}}
+footer{background:var(--ink);color:#fff;text-align:center;padding:4rem 5vw 6rem;border-radius:40px 40px 0 0;margin-top:3rem}
+footer b{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.04em;display:block;margin-bottom:.4rem}
+footer a{color:#7fe0e8}
+footer p{color:#b6c7cc}
+dialog{position:fixed;inset:0;display:none;align-items:center;justify-content:center;width:100%;max-width:none;height:100%;max-height:none;border:0;background:none;margin:0}
 dialog[open]{display:flex}
-.nav-foto{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.6rem;line-height:1}
-#fant{left:.6rem}#fsig{right:.6rem}
-#fcerrar{position:absolute;top:.6rem;right:.6rem;border:0;background:rgba(255,255,255,.9);border-radius:99px;padding:.3rem .9rem}
-.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;list-style:none;counter-reset:p}
-.pasos li{counter-increment:p;background:#fff;border:1px solid var(--suave);border-radius:14px;padding:1.1rem}
-.pasos li::before{content:counter(p);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;margin-bottom:.4rem}
-.pasos b{display:block;color:var(--mar)}
-.nota-grande{display:flex;align-items:baseline;gap:.6rem;margin-bottom:1rem}
-.nota-grande strong{font-family:Georgia,serif;font-size:3.2rem;color:var(--mar);line-height:1}
-.barras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:.6rem 2rem}
-.barras div{display:grid;grid-template-columns:7.5rem 1fr 2rem;align-items:center;gap:.6rem;font-size:.95rem}
-.barras i{display:block;height:6px;border-radius:9px;background:var(--suave);overflow:hidden}
-.barras i::after{content:"";display:block;height:100%;width:var(--v);background:var(--mar)}
-details{background:#fff;border:1px solid var(--suave);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.6rem}
-summary{cursor:pointer;font-weight:600;color:var(--mar)}
-details p{margin-top:.5rem}
-.flotante{position:fixed;right:1rem;bottom:1rem;z-index:6;display:flex;align-items:center;gap:.5rem;background:#25a244;color:#fff;text-decoration:none;font-weight:600;border-radius:99px;padding:.75rem 1.2rem;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+dialog::backdrop{background:rgba(11,31,36,.92)}
+dialog img{max-height:88vh;max-width:94vw;border-radius:18px}
+.nav-foto{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.6rem;line-height:1}
+#fant{left:.8rem}#fsig{right:.8rem}
+#fcerrar{position:absolute;top:.8rem;right:.8rem;border:0;background:rgba(255,255,255,.92);border-radius:99px;padding:.4rem 1rem}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .js .rv.ve{opacity:1;transform:none}
-.js .barras i::after{width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.js .barras i::after{width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
 .js .barras i.on::after{width:var(--v)}
-nav{transition:box-shadow .3s}nav.sombra{box-shadow:0 4px 18px rgba(13,79,92,.15)}
-.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(217,86,58,.35)}
-.galeria button{position:relative;cursor:zoom-in}
-.galeria img{transition:transform .6s ease}.galeria button:hover img{transform:scale(1.07)}
-.pasos li,.lista li{transition:transform .25s}.pasos li:hover{transform:translateY(-4px)}
-.datos li{transition:transform .2s,background .2s}.datos li:hover{transform:translateY(-2px);background:#fff4e0}
-.flotante{animation:pulso 2.6s infinite}
-@keyframes pulso{0%{box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 0 0 rgba(37,162,68,.55)}70%{box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 0 16px rgba(37,162,68,0)}100%{box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 0 0 rgba(37,162,68,0)}}
-details{transition:box-shadow .2s}details[open]{box-shadow:0 6px 18px rgba(13,79,92,.12)}
-@media (min-width:700px){.galeria{grid-auto-rows:230px}.galeria button{height:100%}.galeria img{height:100%}.galeria button:first-child{grid-column:span 2;grid-row:span 2}}
+@media (max-width:560px){.oscuro,header,footer{border-radius:28px}.oscuro{margin:0 8px}header{border-radius:0 0 28px 28px}footer{border-radius:28px 28px 0 0}section{padding:4rem 5vw}nav{padding-left:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .barras i::after{width:var(--v)}}
 </style>
 </head>
 <body>
-<nav><b>Cabañas Marelas</b><span><button class="idioma" id="idioma">English</button> <a class="btn" href="#reservar" data-en="Book" style="padding:.35rem 1rem">Reservar</a></span></nav>
+<nav><b>Cabañas Marelas</b><span><button class="idioma" id="idioma">English</button> <a class="btn chico" href="#reservar" data-en="Book">Reservar</a></span></nav>
 
 <header><div class="slides" aria-hidden="true"></div><div>
 <h1 data-en="Wake up to the sound of the sea">Despierta con el sonido del mar</h1>
 <p data-en="Beachfront apartment with pool and parking in Palo Blanco, 10 minutes from Tolú.">Apartamento frente al mar con piscina y parqueadero en Palo Blanco, a 10 minutos de Tolú.</p>
-<a class="btn" href="#reservar" data-en="Check availability">Consultar disponibilidad</a>
+<div class="hero-acc"><a class="btn" href="#reservar" data-en="Check availability">Consultar disponibilidad</a><a class="btn fantasma" href="#fotos" data-en="See photos">Ver fotos</a></div>
+<div class="chips"><span data-en="★ 4.84 on Airbnb">★ 4,84 en Airbnb</span><span data-en="Beachfront">Frente al mar</span><span data-en="Pool + parking">Piscina + parqueadero</span><span data-en="Pets welcome">Mascotas bienvenidas</span></div>
 </div><div class="puntos" id="puntos"></div></header>
 
 <section>
 <h2 data-en="Your place on the beach">Tu lugar en la playa</h2>
 <p data-en="An apartment inside a gated beachfront complex, with direct access to the beach. Ideal for families or groups of friends. Superhost on Airbnb, rated 4.84 out of 5 in 44 reviews.">Un apartamento dentro de un conjunto cerrado frente al mar, con acceso directo a la playa. Ideal para familias o grupos de amigos. Superanfitrión en Airbnb, con 4,84 de 5 en 44 reseñas.</p>
-<ul class="datos">
-<li data-en="Up to 5 guests">Hasta 5 huéspedes</li>
-<li data-en="1 bedroom · 2 double beds">1 habitación · 2 camas dobles</li>
-<li data-en="Sofa bed in living room">Sofá cama en la sala</li>
-<li data-en="1 bathroom">1 baño</li>
-<li data-en="From COP $190,000 per night">Desde $190.000 COP por noche</li>
-</ul>
+<div class="stats">
+<div class="stat"><b>5</b><span data-en="guests">huéspedes</span></div>
+<div class="stat"><b>1</b><span data-en="bedroom · 2 double beds">habitación · 2 camas dobles</span></div>
+<div class="stat"><b>+1</b><span data-en="sofa bed in the living room">sofá cama en la sala</span></div>
+<div class="stat"><b>1</b><span data-en="bathroom">baño</span></div>
+<div class="stat precio"><span data-en="Per night, from">Por noche, desde</span><b>$190.000 COP</b></div>
+</div>
 </section>
 
 <section>
@@ -164,6 +180,7 @@ details{transition:box-shadow .2s}details[open]{box-shadow:0 6px 18px rgba(13,79
 <video src="fotos/recorrido.mp4" poster="fotos/recorrido.jpg" controls muted loop playsinline preload="none"></video>
 </section>
 
+<div class="oscuro">
 <section>
 <h2 data-en="What guests say">Lo que dicen los huéspedes</h2>
 <p class="nota-grande"><strong>4,84</strong><span data-en="out of 5 · 44 reviews on Airbnb · Superhost">de 5 · 44 reseñas en Airbnb · Superanfitrión</span></p>
@@ -178,6 +195,7 @@ details{transition:box-shadow .2s}details[open]{box-shadow:0 6px 18px rgba(13,79
 </div>
 <p class="nota" data-en="Ratings as of December 17, 2026.">Calificaciones al 17 de diciembre de 2026.</p>
 </section>
+</div>
 
 <section>
 <h2 data-en="Nearby">Qué hacer cerca</h2>
@@ -194,9 +212,12 @@ details{transition:box-shadow .2s}details[open]{box-shadow:0 6px 18px rgba(13,79
 </section>
 
 <section id="reservar">
+<div class="dos">
+<div>
 <h2 data-en="Check availability and book">Consulta y reserva por WhatsApp</h2>
-<p data-en="Tell us your dates and we reply with availability, the final price and how to pay the deposit." style="max-width:40rem;margin-bottom:1.2rem">Cuéntanos tus fechas y te respondemos con la disponibilidad, el precio final y cómo pagar el anticipo.</p>
-<form class="caja" id="form" style="max-width:520px">
+<p data-en="Tell us your dates and we reply with availability, the final price and how to pay the deposit.">Cuéntanos tus fechas y te respondemos con la disponibilidad, el precio final y cómo pagar el anticipo.</p>
+</div>
+<form class="caja" id="form">
 <div class="fechas">
 <label><span data-en="Arrival">Llegada</span><input type="date" id="llegada" required></label>
 <label><span data-en="Departure">Salida</span><input type="date" id="salida" required></label>
@@ -208,6 +229,7 @@ details{transition:box-shadow .2s}details[open]{box-shadow:0 6px 18px rgba(13,79
 <button class="btn" type="submit" data-en="Send request on WhatsApp">Enviar solicitud por WhatsApp</button>
 <p class="nota" data-en="Rates start at COP $190,000 per night and go up at least 20% in high season. Your booking is not held until we confirm it by WhatsApp.">La tarifa parte de $190.000 COP por noche y en temporada alta sube mínimo un 20%. La reserva no queda apartada hasta que te la confirmemos por WhatsApp.</p>
 </form>
+</div>
 </section>
 
 <section>
@@ -290,7 +312,7 @@ mostrar(0);reiniciar();
 
 /* Aparecer al bajar, contadores y barras */
 const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-document.querySelectorAll("section>*,.pasos li,.lista li,.barras div,details,.datos li").forEach((e,i)=>{
+document.querySelectorAll("section>*,.pasos li,.lista li,.barras div,details,.stat").forEach((e,i)=>{
   e.classList.add("rv");e.style.transitionDelay=(Array.from(e.parentNode.children).indexOf(e)%8)*70+"ms";
 });
 function revelar(e){
