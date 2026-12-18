@@ -8,6 +8,12 @@
 <meta property="og:title" content="Cabañas Marelas · Frente al mar en Tolú">
 <meta property="og:description" content="Piscina, playa y parqueadero. Reserva directa por WhatsApp.">
 <meta property="og:image" content="https://maurofx99.github.io/cabanas-marelas/fotos/atardecer-piscina.jpg">
+<meta name="theme-color" content="#0d4f5c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://maurofx99.github.io/cabanas-marelas/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Cabañas Marelas","description":"Apartamento frente al mar con piscina compartida, parqueadero y acceso directo a la playa en Palo Blanco, Santiago de Tolú.","telephone":"+573043315587","image":"https://maurofx99.github.io/cabanas-marelas/fotos/atardecer-piscina.jpg","url":"https://maurofx99.github.io/cabanas-marelas/","priceRange":"Desde $190.000 COP","petsAllowed":true,"address":{"@type":"PostalAddress","addressLocality":"Palo Blanco, Santiago de Tolú","addressRegion":"Sucre","addressCountry":"CO"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina","value":true},{"@type":"LocationFeatureSpecification","name":"Acceso a la playa","value":true},{"@type":"LocationFeatureSpecification","name":"Parqueadero gratis","value":true},{"@type":"LocationFeatureSpecification","name":"WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Aire acondicionado","value":true}]}
+</script>
 <style>
 :root{--mar:#0d4f5c;--arena:#fbf6ec;--coral:#d9563a;--tinta:#22302f;--suave:#e9dfcb}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,11 +53,31 @@ label{display:block;margin-bottom:.8rem}
 input[type=text],select{display:block;width:100%;font:inherit;padding:.55rem;border:1px solid var(--suave);border-radius:8px;background:#fff}
 #resumen{margin:.6rem 0 1rem;font-weight:600}
 .nota{font-size:.9rem;color:#5d6a68;margin-top:.8rem}
-footer{background:var(--mar);color:#fff;text-align:center;padding:2.5rem 5vw}
+footer{background:var(--mar);color:#fff;text-align:center;padding:2.5rem 5vw 5.5rem}
 footer a{color:#fff}
 dialog{border:0;background:none;margin:auto;max-width:96vw;max-height:94vh}
 dialog::backdrop{background:rgba(0,0,0,.85)}
 dialog img{max-height:90vh;border-radius:10px}
+dialog{position:fixed;inset:0;display:none;align-items:center;justify-content:center;width:100%;max-width:none;height:100%;max-height:none}
+dialog[open]{display:flex}
+.nav-foto{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.6rem;line-height:1}
+#fant{left:.6rem}#fsig{right:.6rem}
+#fcerrar{position:absolute;top:.6rem;right:.6rem;border:0;background:rgba(255,255,255,.9);border-radius:99px;padding:.3rem .9rem}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;list-style:none;counter-reset:p}
+.pasos li{counter-increment:p;background:#fff;border:1px solid var(--suave);border-radius:14px;padding:1.1rem}
+.pasos li::before{content:counter(p);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;margin-bottom:.4rem}
+.pasos b{display:block;color:var(--mar)}
+.nota-grande{display:flex;align-items:baseline;gap:.6rem;margin-bottom:1rem}
+.nota-grande strong{font-family:Georgia,serif;font-size:3.2rem;color:var(--mar);line-height:1}
+.barras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:.6rem 2rem}
+.barras div{display:grid;grid-template-columns:7.5rem 1fr 2rem;align-items:center;gap:.6rem;font-size:.95rem}
+.barras i{display:block;height:6px;border-radius:9px;background:var(--suave);overflow:hidden}
+.barras i::after{content:"";display:block;height:100%;width:var(--v);background:var(--mar)}
+details{background:#fff;border:1px solid var(--suave);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:600;color:var(--mar)}
+details p{margin-top:.5rem}
+.flotante{position:fixed;right:1rem;bottom:1rem;z-index:6;display:flex;align-items:center;gap:.5rem;background:#25a244;color:#fff;text-decoration:none;font-weight:600;border-radius:99px;padding:.75rem 1.2rem;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -73,6 +99,15 @@ dialog img{max-height:90vh;border-radius:10px}
 <li data-en="1 bathroom">1 baño</li>
 <li data-en="From COP $190,000 per night">Desde $190.000 COP por noche</li>
 </ul>
+</section>
+
+<section>
+<h2 data-en="How to book">Cómo reservar</h2>
+<ol class="pasos">
+<li><b data-en="Pick your dates">Elige tus fechas</b><span data-en="Choose arrival and departure on the calendar below.">Marca la llegada y la salida en el calendario.</span></li>
+<li><b data-en="Message us">Escríbenos</b><span data-en="One tap opens WhatsApp with your request ready to send.">Con un toque se abre WhatsApp con tu solicitud lista para enviar.</span></li>
+<li><b data-en="We confirm">Te confirmamos</b><span data-en="We check availability and give you the final price and how to pay the deposit.">Revisamos disponibilidad y te damos el precio final y cómo pagar el anticipo.</span></li>
+</ol>
 </section>
 
 <section id="fotos">
@@ -97,6 +132,19 @@ dialog img{max-height:90vh;border-radius:10px}
 <p class="nota" data-en="Good to know: there is no hot water. The kitchen uses a gas cylinder, replaced right away if it runs out. Check-in from 3:00 p.m., check-out before 12:00 noon.">Ten en cuenta: no hay agua caliente. La cocina funciona con gas de cilindro y se repone de inmediato si se agota. Llegada desde las 3:00 p.m. y salida antes de las 12:00 del día.</p>
 </div>
 <video src="fotos/recorrido.mp4" poster="fotos/recorrido.jpg" controls muted playsinline preload="none"></video>
+</section>
+
+<section>
+<h2 data-en="What guests say">Lo que dicen los huéspedes</h2>
+<p class="nota-grande"><strong>4,84</strong><span data-en="out of 5 · 44 reviews on Airbnb · Superhost">de 5 · 44 reseñas en Airbnb · Superanfitrión</span></p>
+<div class="barras">
+<div><span data-en="Cleanliness">Limpieza</span><i style="--v:94%"></i><b>4,7</b></div>
+<div><span data-en="Accuracy">Exactitud</span><i style="--v:96%"></i><b>4,8</b></div>
+<div><span data-en="Check-in">Llegada</span><i style="--v:100%"></i><b>5,0</b></div>
+<div><span data-en="Communication">Comunicación</span><i style="--v:100%"></i><b>5,0</b></div>
+<div><span data-en="Location">Ubicación</span><i style="--v:94%"></i><b>4,7</b></div>
+<div><span data-en="Value">Precio</span><i style="--v:96%"></i><b>4,8</b></div>
+</div>
 </section>
 
 <section>
@@ -131,26 +179,50 @@ dialog img{max-height:90vh;border-radius:10px}
 </div>
 </section>
 
+<section>
+<h2 data-en="Questions">Preguntas frecuentes</h2>
+<details><summary data-en="What time are check-in and check-out?">¿A qué hora es la llegada y la salida?</summary><p data-en="Check-in is from 3:00 p.m. and check-out is before 12:00 noon. Staff at the complex receive you.">La llegada es desde las 3:00 p.m. y la salida antes de las 12:00 del día. Personal del conjunto te recibe.</p></details>
+<details><summary data-en="Are pets allowed?">¿Se admiten mascotas?</summary><p data-en="Yes. You may also come across other pets in the common areas.">Sí. También puedes encontrar otras mascotas en las zonas comunes.</p></details>
+<details><summary data-en="Is there hot water?">¿Hay agua caliente?</summary><p data-en="No, the apartment has no hot water.">No, el apartamento no tiene agua caliente.</p></details>
+<details><summary data-en="Is there parking?">¿Hay parqueadero?</summary><p data-en="Yes, free parking inside the complex.">Sí, parqueadero gratis dentro del conjunto.</p></details>
+<details><summary data-en="How do I pay?">¿Cómo se paga?</summary><p data-en="Once we confirm your dates, we tell you the final price and how to pay the deposit by WhatsApp.">Cuando confirmamos tus fechas, te indicamos por WhatsApp el precio final y cómo pagar el anticipo.</p></details>
+<details><summary data-en="Does the price change in high season?">¿El precio cambia en temporada alta?</summary><p data-en="Yes. Rates start at COP $190,000 per night and go up at least 20% in high season. Ask us for your exact dates.">Sí. La tarifa parte de $190.000 COP por noche y en temporada alta sube mínimo un 20%. Pregúntanos por tus fechas exactas.</p></details>
+</section>
+
+<a class="flotante" href="https://wa.me/573043315587?text=%C2%A1Hola!%20Quiero%20informaci%C3%B3n%20sobre%20Caba%C3%B1as%20Marelas." target="_blank" rel="noopener" aria-label="WhatsApp">💬 <span data-en="WhatsApp">WhatsApp</span></a>
+
 <footer>
 <p><b>Cabañas Marelas</b> · Palo Blanco, Tolú, Sucre, Colombia</p>
 <p><a href="https://wa.me/573043315587" target="_blank" rel="noopener">WhatsApp +57 304 331 5587</a></p>
 <p><small data-en="Registration No. 196052">Registro N.º 196052</small></p>
 </footer>
 
-<dialog id="visor"><img alt=""></dialog>
+<dialog id="visor"><button id="fcerrar" aria-label="Cerrar">✕</button><button class="nav-foto" id="fant" aria-label="Anterior">‹</button><img alt=""><button class="nav-foto" id="fsig" aria-label="Siguiente">›</button></dialog>
 
 <script src="disponibilidad.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let en=false, llegada=null, salida=null;
 const fotos=[["atardecer-piscina","Piscina al atardecer","Pool at sunset"],["piscina","Piscina","Pool"],["atardecer-mar","Atardecer frente al mar","Sunset by the sea"],["kiosco","Kiosco con vista al mar","Terrace with sea view"],["terraza-piscina","Terraza de la piscina","Pool deck"],["piscina-palmeras","Zona de la piscina","Pool area"],["comedor","Comedor del conjunto","Shared dining area"],["habitacion","Habitación con dos camas dobles","Bedroom with two double beds"],["sala","Sala con sofá cama","Living room with sofa bed"],["cocina-sala","Comedor y sala del apartamento","Apartment dining and living area"],["bano","Baño","Bathroom"]];
-fotos.forEach(([n,es,ing])=>{
+let actual=0;
+const miniaturas=[];
+function ver(k){
+  actual=(k+fotos.length)%fotos.length;
+  const v=$("visor").querySelector("img"),i=miniaturas[actual];
+  v.src=i.src;v.alt=i.alt;
+}
+fotos.forEach(([n,es,ing],k)=>{
   const b=document.createElement("button"),i=new Image();
   i.src=`fotos/${n}.jpg`;i.alt=es;i.loading="lazy";i.dataset.es=es;i.dataset.ing=ing;
-  b.append(i);b.onclick=()=>{const v=$("visor").querySelector("img");v.src=i.src;v.alt=i.alt;$("visor").showModal()};
+  miniaturas.push(i);
+  b.append(i);b.onclick=()=>{ver(k);$("visor").showModal()};
   $("galeria").append(b);
 });
-$("visor").onclick=()=>$("visor").close();
+$("visor").onclick=e=>{if(e.target===$("visor"))$("visor").close()};
+$("fcerrar").onclick=()=>$("visor").close();
+$("fant").onclick=()=>ver(actual-1);
+$("fsig").onclick=()=>ver(actual+1);
+$("visor").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")ver(actual-1);if(e.key==="ArrowRight")ver(actual+1)});
 
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const fecha=s=>new Date(s+"T12:00");
