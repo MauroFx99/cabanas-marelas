@@ -47,13 +47,14 @@ video{width:100%;max-width:340px;margin:0 auto;border-radius:14px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
 .cal small{color:#6d7a78}
 .cal button{border:0;background:var(--arena);border-radius:8px;aspect-ratio:1;color:var(--tinta)}
-.mes button:disabled{opacity:.35;cursor:default}
 .cal button:disabled{background:none;color:#b7b2a6;text-decoration:line-through;cursor:default}
 .cal .rango{background:#bfe0dd}.cal .punta{background:var(--mar);color:#fff}
 label{display:block;margin-bottom:.8rem}
 input[type=text],select{display:block;width:100%;font:inherit;padding:.55rem;border:1px solid var(--suave);border-radius:8px;background:#fff}
 #resumen{margin:.6rem 0 1rem;font-weight:600}
 .mapa{width:100%;height:320px;border:0;border-radius:14px;margin-top:1.2rem}
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+input[type=date]{display:block;width:100%;font:inherit;padding:.55rem;border:1px solid var(--suave);border-radius:8px;background:#fff}
 .nota{font-size:.9rem;color:#5d6a68;margin-top:.8rem}
 footer{background:var(--mar);color:#fff;text-align:center;padding:2.5rem 5vw 5.5rem}
 footer a{color:#fff}
@@ -88,7 +89,7 @@ details p{margin-top:.5rem}
 <header><div>
 <h1 data-en="Wake up to the sound of the sea">Despierta con el sonido del mar</h1>
 <p data-en="Beachfront apartment with pool and parking in Palo Blanco, 10 minutes from Tolú.">Apartamento frente al mar con piscina y parqueadero en Palo Blanco, a 10 minutos de Tolú.</p>
-<a class="btn" href="#reservar" data-en="Check dates">Ver fechas disponibles</a>
+<a class="btn" href="#reservar" data-en="Check availability">Consultar disponibilidad</a>
 </div></header>
 
 <section>
@@ -106,7 +107,7 @@ details p{margin-top:.5rem}
 <section>
 <h2 data-en="How to book">Cómo reservar</h2>
 <ol class="pasos">
-<li><b data-en="Pick your dates">Elige tus fechas</b><span data-en="Choose arrival and departure on the calendar below.">Marca la llegada y la salida en el calendario.</span></li>
+<li><b data-en="Pick your dates">Elige tus fechas</b><span data-en="Choose arrival, departure and number of guests below.">Elige llegada, salida y cuántos son.</span></li>
 <li><b data-en="Message us">Escríbenos</b><span data-en="One tap opens WhatsApp with your request ready to send.">Con un toque se abre WhatsApp con tu solicitud lista para enviar.</span></li>
 <li><b data-en="We confirm">Te confirmamos</b><span data-en="We check availability and give you the final price and how to pay the deposit.">Revisamos disponibilidad y te damos el precio final y cómo pagar el anticipo.</span></li>
 </ol>
@@ -166,23 +167,20 @@ details p{margin-top:.5rem}
 </section>
 
 <section id="reservar">
-<h2 data-en="Book directly">Reserva directo</h2>
-<div class="dos">
-<div class="caja">
-<div class="mes"><button id="ant" aria-label="Mes anterior">‹</button><b id="titulo"></b><button id="sig" aria-label="Mes siguiente">›</button></div>
-<div class="cal" id="cal"></div>
-<p class="nota" data-en="Tap your arrival day, then your departure day.">Toca el día de llegada y luego el de salida.</p>
-<p class="nota" id="aviso"></p>
+<h2 data-en="Check availability and book">Consulta y reserva por WhatsApp</h2>
+<p data-en="Tell us your dates and we reply with availability, the final price and how to pay the deposit." style="max-width:40rem;margin-bottom:1.2rem">Cuéntanos tus fechas y te respondemos con la disponibilidad, el precio final y cómo pagar el anticipo.</p>
+<form class="caja" id="form" style="max-width:520px">
+<div class="fechas">
+<label><span data-en="Arrival">Llegada</span><input type="date" id="llegada" required></label>
+<label><span data-en="Departure">Salida</span><input type="date" id="salida" required></label>
 </div>
-<form class="caja" id="form">
 <label><span data-en="Your name">Tu nombre</span><input type="text" id="nombre" autocomplete="name"></label>
 <label><span data-en="Guests">Huéspedes</span><select id="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label><input type="checkbox" id="mascota"> <span data-en="I'm bringing a pet">Voy con mascota</span></label>
 <p id="resumen" aria-live="polite"></p>
 <button class="btn" type="submit" data-en="Send request on WhatsApp">Enviar solicitud por WhatsApp</button>
-<p class="nota" data-en="Rates start at COP $190,000 per night and go up at least 20% in high season. We confirm availability, final price and deposit by WhatsApp. Your booking is not held until we confirm.">La tarifa parte de $190.000 COP por noche y en temporada alta sube mínimo un 20%. Te confirmamos disponibilidad, precio final y anticipo por WhatsApp. La reserva no queda apartada hasta que te confirmemos.</p>
+<p class="nota" data-en="Rates start at COP $190,000 per night and go up at least 20% in high season. Your booking is not held until we confirm it by WhatsApp.">La tarifa parte de $190.000 COP por noche y en temporada alta sube mínimo un 20%. La reserva no queda apartada hasta que te la confirmemos por WhatsApp.</p>
 </form>
-</div>
 </section>
 
 <section>
@@ -205,10 +203,9 @@ details p{margin-top:.5rem}
 
 <dialog id="visor"><button id="fcerrar" aria-label="Cerrar">✕</button><button class="nav-foto" id="fant" aria-label="Anterior">‹</button><img alt=""><button class="nav-foto" id="fsig" aria-label="Siguiente">›</button></dialog>
 
-<script src="disponibilidad.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let en=false, llegada=null, salida=null;
+let en=false;
 const fotos=[["atardecer-piscina","Piscina al atardecer","Pool at sunset"],["piscina","Piscina","Pool"],["atardecer-mar","Atardecer frente al mar","Sunset by the sea"],["kiosco","Kiosco con vista al mar","Terrace with sea view"],["terraza-piscina","Terraza de la piscina","Pool deck"],["piscina-palmeras","Zona de la piscina","Pool area"],["comedor","Comedor del conjunto","Shared dining area"],["habitacion","Habitación con dos camas dobles","Bedroom with two double beds"],["sala","Sala con sofá cama","Living room with sofa bed"],["cocina-sala","Comedor y sala del apartamento","Apartment dining and living area"],["bano","Baño","Bathroom"]];
 let actual=0;
 const miniaturas=[];
@@ -232,56 +229,25 @@ $("visor").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")ver(actual-1);i
 
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const fecha=s=>new Date(s+"T12:00");
-const hoy=iso(new Date());
-const ocupado=s=>(window.OCUPADO||[]).some(([a,b])=>s>=a&&s<b);
-const libre=(a,b)=>!(window.OCUPADO||[]).some(([i,f])=>a<f&&b>i);
 const bonita=s=>fecha(s).toLocaleDateString(en?"en-US":"es-CO",{day:"numeric",month:"long",year:"numeric"});
-let vista=new Date();vista.setDate(1);
-
-function pintar(){
-  const loc=en?"en-US":"es-CO",y=vista.getFullYear(),m=vista.getMonth();
-  $("titulo").textContent=vista.toLocaleDateString(loc,{month:"long",year:"numeric"});
-  $("ant").disabled=iso(vista)<=hoy;
-  $("sig").disabled=!!window.LIMITE&&iso(new Date(y,m+1,1))>window.LIMITE;
-  if(window.ACTUALIZADO)$("aviso").textContent=en
-    ?`Availability updated on ${bonita(window.ACTUALIZADO)}. For later dates, message us.`
-    :`Disponibilidad actualizada el ${bonita(window.ACTUALIZADO)}. Para fechas posteriores, escríbenos.`;
-  const c=$("cal");c.innerHTML="";
-  (en?["Mo","Tu","We","Th","Fr","Sa","Su"]:["Lu","Ma","Mi","Ju","Vi","Sá","Do"]).forEach(d=>c.insertAdjacentHTML("beforeend",`<small>${d}</small>`));
-  for(let i=(vista.getDay()+6)%7;i>0;i--)c.append(document.createElement("span"));
-  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
-    const s=iso(new Date(y,m,d)),b=document.createElement("button");
-    b.type="button";b.textContent=d;b.setAttribute("aria-label",bonita(s));
-    const comoSalida=llegada&&!salida&&s>llegada&&libre(llegada,s);
-    b.disabled=s<hoy||(ocupado(s)&&!comoSalida)||(window.LIMITE&&s>window.LIMITE);
-    if(s===llegada||s===salida)b.className="punta";
-    else if(salida&&s>llegada&&s<salida)b.className="rango";
-    b.onclick=()=>{
-      if(llegada&&!salida&&s>llegada&&libre(llegada,s))salida=s;
-      else if(!ocupado(s)){llegada=s;salida=null}
-      pintar();
-    };
-    c.append(b);
-  }
-  resumen();
-}
-const noches=()=>Math.round((fecha(salida)-fecha(llegada))/864e5);
+const noches=()=>Math.round((fecha($("salida").value)-fecha($("llegada").value))/864e5);
+$("llegada").min=iso(new Date());
 function resumen(){
-  const r=$("resumen");
-  if(!llegada){r.textContent=en?"Choose your dates on the calendar.":"Elige tus fechas en el calendario.";return}
-  if(!salida){r.textContent=(en?"Arrival: ":"Llegada: ")+bonita(llegada)+(en?". Now pick your departure.":". Ahora elige la salida.");return}
+  const l=$("llegada").value,r=$("resumen");
+  if(l){const d=fecha(l);d.setDate(d.getDate()+1);$("salida").min=iso(d);if($("salida").value&&$("salida").value<=l)$("salida").value=""}
+  if(!l||!$("salida").value){r.textContent="";return}
   const n=noches(),total=(n*190000).toLocaleString(en?"en-US":"es-CO");
-  r.textContent=`${bonita(llegada)} → ${bonita(salida)} · ${n} ${en?(n>1?"nights":"night"):(n>1?"noches":"noche")} · ${en?"from":"desde"} $${total} COP`;
+  r.textContent=`${n} ${en?(n>1?"nights":"night"):(n>1?"noches":"noche")} · ${en?"from":"desde"} $${total} COP`;
 }
-$("ant").onclick=()=>{vista.setMonth(vista.getMonth()-1);pintar()};
-$("sig").onclick=()=>{vista.setMonth(vista.getMonth()+1);pintar()};
+$("llegada").onchange=$("salida").onchange=resumen;
 $("form").onsubmit=e=>{
   e.preventDefault();
-  if(!salida){$("resumen").textContent=en?"Please choose arrival and departure dates first.":"Primero elige las fechas de llegada y salida.";return}
+  const l=$("llegada").value,s=$("salida").value;
+  if(!l||!s||s<=l){$("resumen").textContent=en?"Please choose valid arrival and departure dates.":"Elige fechas de llegada y salida válidas.";return}
   const nom=$("nombre").value.trim(),p=$("personas").value,pet=$("mascota").checked;
   const t=en
-    ?`Hi! I'd like to book Cabañas Marelas.${nom?"\nName: "+nom:""}\nArrival: ${bonita(llegada)}\nDeparture: ${bonita(salida)}\nNights: ${noches()}\nGuests: ${p}${pet?"\nWith a pet":""}`
-    :`¡Hola! Quiero reservar en Cabañas Marelas.${nom?"\nNombre: "+nom:""}\nLlegada: ${bonita(llegada)}\nSalida: ${bonita(salida)}\nNoches: ${noches()}\nHuéspedes: ${p}${pet?"\nVoy con mascota":""}`;
+    ?`Hi! I'd like to check availability at Cabañas Marelas.${nom?"\nName: "+nom:""}\nArrival: ${bonita(l)}\nDeparture: ${bonita(s)}\nNights: ${noches()}\nGuests: ${p}${pet?"\nWith a pet":""}`
+    :`¡Hola! Quiero consultar disponibilidad en Cabañas Marelas.${nom?"\nNombre: "+nom:""}\nLlegada: ${bonita(l)}\nSalida: ${bonita(s)}\nNoches: ${noches()}\nHuéspedes: ${p}${pet?"\nVoy con mascota":""}`;
   window.open("https://wa.me/573043315587?text="+encodeURIComponent(t),"_blank","noopener");
 };
 document.querySelectorAll("[data-en]").forEach(x=>x.dataset.es=x.textContent);
@@ -290,9 +256,8 @@ $("idioma").onclick=()=>{
   document.querySelectorAll("[data-en]").forEach(x=>x.textContent=en?x.dataset.en:x.dataset.es);
   document.querySelectorAll(".galeria img").forEach(i=>i.alt=en?i.dataset.ing:i.dataset.es);
   $("idioma").textContent=en?"Español":"English";
-  pintar();
+  resumen();
 };
-pintar();
 </script>
 </body>
 </html>
